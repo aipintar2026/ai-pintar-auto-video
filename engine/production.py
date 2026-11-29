@@ -8,12 +8,13 @@ BASE=Path(__file__).resolve().parent.parent
 
 def make_story(topic):
     title=topic['title']; angle=topic.get('angle','')
+    # Compact narration template designed to fit the real-production 30-46s window.
     return Story(
       hook=f"Pernah bingung menggunakan AI untuk {title.lower()}?",
-      problem="Banyak orang langsung mengetik perintah singkat, lalu kecewa karena hasilnya terlalu umum atau tidak sesuai kebutuhan.",
-      solution=f"Coba jelaskan tujuan, konteks, dan format hasil yang kamu inginkan. Untuk topik ini, fokusnya adalah {angle.lower()}. Berikan contoh, batasan, dan minta AI menyusun langkah yang mudah diikuti. Setelah itu, periksa kembali hasilnya sebelum digunakan.",
-      extra="Jika jawaban pertama belum tepat, jangan langsung menyerah. Perbaiki prompt secara bertahap dan bandingkan hasilnya. AI adalah alat bantu, bukan pengganti pemeriksaan manusia.",
-      cta="Simpan tips ini dan ikuti AI PINTAR untuk belajar AI secara praktis."
+      problem="Instruksi yang terlalu umum membuat jawaban AI meleset.",
+      solution=f"Tulis tujuan, konteks, dan format dengan jelas. Fokus pada {angle.lower()}. Tambahkan contoh singkat dan minta langkah praktis.",
+      extra="Periksa fakta dan jangan masukkan data pribadi. Jika hasil belum sesuai, perjelas instruksi lalu coba lagi. AI membantu, keputusan akhir tetap milikmu.",
+      cta="Simpan tips ini dan ikuti AI PINTAR."
     )
 
 def render_demo(topic, story, out):
