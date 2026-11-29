@@ -2,7 +2,7 @@ name: AI PINTAR Production Dry Run
 
 on:
   pull_request:
-    branches: [main]
+    branches: [feature/sadtalker-zerogpu-test]
     paths:
       - "main.py"
       - "requirements.txt"
