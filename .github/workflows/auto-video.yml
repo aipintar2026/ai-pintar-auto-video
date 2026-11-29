@@ -58,6 +58,8 @@ jobs:
           path: |
             output/ai_pintar_video.mp4
             output/caption.txt
+            output/subtitles.srt
+            output/cover.jpg
           if-no-files-found: error
           retention-days: 7
 
