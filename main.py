@@ -335,12 +335,15 @@ def create_cover(video_file, topic_title, cover_file):
     im = Image.open(frame).convert("RGB")
     im = im.resize((W, H))
     d = ImageDraw.Draw(im)
-    d.rounded_rectangle((55, 120, 1025, 620), 42, fill=(4, 16, 38, 225), outline=(0, 170, 255), width=5)
+    d.rounded_rectangle((55, 120, 1025, 690), 42, fill=(4, 16, 38, 225), outline=(0, 170, 255), width=5)
     d.text((100, 170), "AI PINTAR", font=get_font(44, True), fill=(80, 210, 255))
-    y = 265
-    for line in wrap(d, topic_title, get_font(68, True), 840)[:4]:
-        d.text((100, y), line, font=get_font(68, True), fill=(255, 255, 255), stroke_width=3, stroke_fill=(5, 15, 30))
-        y += 88
+    # Wrap title to a bounded area and use consistent line spacing to prevent overlap.
+    title_font = get_font(62, True)
+    title_lines = wrap(d, topic_title, title_font, 820)[:4]
+    y = 270
+    for line in title_lines:
+        d.text((100, y), line, font=title_font, fill=(255, 255, 255), stroke_width=3, stroke_fill=(5, 15, 30))
+        y += 82
     d.rounded_rectangle((55, 1750, 1025, 1840), 28, fill=(0, 90, 165))
     d.text((100, 1775), "BELAJAR AI • TEKNOLOGI • DIGITAL", font=get_font(30, True), fill=(255, 255, 255))
     im.save(cover_file, quality=92)
@@ -419,7 +422,7 @@ def main():
             "ffmpeg", "-y", "-stream_loop", "-1", "-i", str(raw), "-loop", "1", "-i", str(overlay),
             "-t", f"{duration:.3f}",
             "-filter_complex",
-            "[0:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps=30,setsar=1[bg];[1:v]format=rgba[ov];[bg][ov]overlay=0:0,format=yuv420p[v]",
+            "[0:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,zoompan=z='min(zoom+0.00025,1.04)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=1080x1920:fps=30,setsar=1[bg];[1:v]format=rgba[ov];[bg][ov]overlay=0:0,format=yuv420p[v]",
             "-map", "[v]", "-an", "-c:v", "libx264", "-preset", "ultrafast", "-crf", "24",
             "-movflags", "+faststart", str(rendered)
         ])
