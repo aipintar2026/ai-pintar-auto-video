@@ -6,7 +6,7 @@ from .topic_memory import TopicMemory
 from .production import make_story
 from .integrations import create_tts, cloudinary_upload, buffer_queue
 from .generated_visuals import generate_visual_clips
-from .qc import probe_video, prepublish_checks
+from .qc import probe_video, validate_presenter_video, prepublish_checks
 from .publish_guard import check_publish_allowed
 from .cover import create_cover_from_video
 from .ai_video_prompts import build_prompt_pack
@@ -231,7 +231,7 @@ def run_pipeline(outdir='output_production', publish=False, channel_ids=None, up
             from .did_avatar import create_avatar_video
             avatar_path=out/'presenter.mp4'
             avatar_result=create_avatar_video(audio,avatar_path)
-            probe_video(avatar_path)
+            validate_presenter_video(avatar_path)
         vid=out/'final_video.mp4';ffmpeg_render(clips,audio,out/'subtitles.srt',vid,music=music,avatar=avatar_path)
         cover=out/'cover.jpg';cover_qc=create_cover_from_video(clips[0],cover,topic['title'])
         qc=prepublish_checks(vid,out/'caption.txt',topic_id,out/'subtitles.srt',cover=cover,cover_title=topic['title'],cover_layout=cover_qc)
