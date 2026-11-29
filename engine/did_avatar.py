@@ -100,6 +100,7 @@ def create_avatar_video(audio_path, output, source_url=None, api_key=None, timeo
                     "video": str(target), "bytes": target.stat().st_size}
         if status in ("error", "rejected"):
             error_detail = data.get("error") or data.get("message") or status
+            checkpoint.unlink(missing_ok=True)
             raise RuntimeError("D-ID talk gagal: " + str(error_detail)[:1500])
         time.sleep(8)
     raise TimeoutError(f"D-ID processing timeout untuk talk {talk_id}; ID disimpan di {checkpoint}, run berikutnya akan melanjutkan job ini tanpa membuat talk baru.")
