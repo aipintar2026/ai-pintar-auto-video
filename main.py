@@ -330,7 +330,7 @@ def create_subtitles(topic, scene_duration, output_file):
         m, cs = divmod(cs, 6000)
         s, cs = divmod(cs, 100)
         return f"{h}:{m:02}:{s:02}.{cs:02}"
-    lines = ["[Script Info]", "ScriptType: v4.00+", "PlayResX: 1080", "PlayResY: 1920", "ScaledBorderAndShadow: yes", "WrapStyle: 2", "", "[V4+ Styles]", "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding", "Style: Default,DejaVu Sans,34,&H00FFFFFF,&H0000FFFF,&H00102030,&H64000000,1,0,0,0,100,100,0,0,1,3,1,2,90,90,250,1", "", "[Events]", "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"]
+    lines = ["[Script Info]", "ScriptType: v4.00+", "PlayResX: 1080", "PlayResY: 1920", "ScaledBorderAndShadow: yes", "WrapStyle: 2", "", "[V4+ Styles]", "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding", "Style: Default,DejaVu Sans,32,&H00FFFFFF,&H0000FFFF,&H00102030,&H64000000,1,0,0,0,100,100,0,0,1,3,1,2,90,90,250,1", "", "[Events]", "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"]
     t = 0.0
     for heading, subtitle in topic["scenes"]:
         end = t + scene_duration
@@ -341,25 +341,24 @@ def create_subtitles(topic, scene_duration, output_file):
     print(f"SUBTITLE ASS: {output_file}")
 
 def create_cover(video_file, topic_title, cover_file):
-    """Extract a clean video frame and compose a high-contrast title cover."""
-    frame = Path(cover_file).with_suffix(".frame.jpg")
-    run_cmd(["ffmpeg", "-y", "-ss", "1", "-i", str(video_file), "-frames:v", "1", str(frame)])
-    im = Image.open(frame).convert("RGB")
-    im = im.resize((W, H))
+    """Create a clean, dedicated cover graphic without source-frame overlays."""
+    im = Image.new("RGB", (W, H), (7, 18, 40))
     d = ImageDraw.Draw(im)
-    d.rounded_rectangle((55, 120, 1025, 690), 42, fill=(4, 16, 38, 225), outline=(0, 170, 255), width=5)
-    d.text((100, 170), "AI PINTAR", font=get_font(44, True), fill=(80, 210, 255))
-    # Wrap title to a bounded area and use consistent line spacing to prevent overlap.
-    title_font = get_font(62, True)
-    title_lines = wrap(d, topic_title, title_font, 820)[:4]
-    y = 270
+    # Dedicated cover avoids accidentally carrying source-video overlays into the cover.
+    d.rectangle((0, 0, W, H), fill=(7, 18, 40))
+    d.rounded_rectangle((58, 150, 1022, 1620), 48, fill=(12, 35, 70), outline=(0, 170, 255), width=5)
+    d.text((110, 230), "AI PINTAR", font=get_font(58, True), fill=(80, 210, 255))
+    d.text((110, 330), "BELAJAR AI • TEKNOLOGI • DIGITAL", font=get_font(28, True), fill=(190, 220, 245))
+    title_font = get_font(66, True)
+    title_lines = wrap(d, topic_title, title_font, 800)[:5]
+    y = 650
     for line in title_lines:
-        d.text((100, y), line, font=title_font, fill=(255, 255, 255), stroke_width=3, stroke_fill=(5, 15, 30))
-        y += 82
-    d.rounded_rectangle((55, 1750, 1025, 1840), 28, fill=(0, 90, 165))
-    d.text((100, 1775), "BELAJAR AI • TEKNOLOGI • DIGITAL", font=get_font(30, True), fill=(255, 255, 255))
-    im.save(cover_file, quality=92)
-    frame.unlink(missing_ok=True)
+        d.text((110, y), line, font=title_font, fill=(255, 255, 255), stroke_width=2, stroke_fill=(5, 15, 30))
+        y += 100
+    d.rounded_rectangle((110, 1380, 970, 1500), 30, fill=(0, 115, 210))
+    d.text((160, 1415), "TIPS PRAKTIS • AI UNTUK SEMUA", font=get_font(34, True), fill=(255, 255, 255))
+    d.text((110, 1700), "Ikuti AI PINTAR", font=get_font(38, True), fill=(80, 210, 255))
+    im.save(cover_file, quality=94)
     print(f"COVER: {cover_file}")
 
 
