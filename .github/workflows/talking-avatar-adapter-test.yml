@@ -1,0 +1,30 @@
+name: Talking Avatar Adapter Tests
+
+on:
+  pull_request:
+    branches: [feature/story-video-pipeline]
+    paths:
+      - "talking_avatar/**"
+      - ".github/workflows/talking-avatar-adapter-test.yml"
+  push:
+    branches: [feature/story-video-pipeline]
+    paths:
+      - "talking_avatar/**"
+      - ".github/workflows/talking-avatar-adapter-test.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  adapter-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Syntax check
+        run: python -m py_compile talking_avatar/run_sadtalker.py
+      - name: Adapter negative test
+        run: python -m unittest talking_avatar/test_adapter.py
