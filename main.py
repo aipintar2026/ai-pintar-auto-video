@@ -126,23 +126,15 @@ def wrap(draw, text, font, max_width):
     return lines
 
 def make_overlay(number, heading, subtitle, path):
+    """Minimal brand overlay; scene text is shown once via the subtitle track."""
     im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
-    # Panel transparan agar footage tetap terlihat
-    d.rounded_rectangle((55, 95, 1025, 250), 38, fill=(5, 20, 45, 205), outline=(60, 165, 255, 235), width=4)
-    d.text((95, 145), "AI PINTAR • EDUKASI AI", font=get_font( thirty := 30, True), fill=(235, 247, 255, 255))
-    d.rounded_rectangle((55, 1190, 1025, 1665), 45, fill=(4, 18, 42, 215), outline=(55, 145, 225, 240), width=4)
-    d.text((100, 1235), f"0{number} / 05", font=get_font(34, True), fill=(90, 195, 255, 255))
-    y = 1300
-    for line in wrap(d, heading, get_font(54, True), 850)[:3]:
-        d.text((100, y), line, font=get_font(54, True), fill=(255, 255, 255, 255))
-        y += 68
-    y += 20
-    for line in wrap(d, subtitle, get_font(36), 850)[:3]:
-        d.text((100, y), line, font=get_font(36), fill=(205, 230, 250, 255))
-        y += 48
-    d.rounded_rectangle((55, 1740, 1025, 1840), 28, fill=(12, 80, 145, 220))
-    d.text((95, 1770), "Ikuti AI PINTAR untuk tips AI", font=get_font(34, True), fill=(255, 255, 255, 255))
+    # Branding kecil di zona atas, tanpa panel teks besar yang menutupi footage.
+    d.rounded_rectangle((48, 72, 560, 158), 28, fill=(5, 20, 45, 150), outline=(60, 165, 255, 150), width=2)
+    d.text((82, 98), "AI PINTAR  •  EDUKASI AI", font=get_font(30, True), fill=(235, 247, 255, 255))
+    # Penanda scene minimal; menghindari duplikasi teks dengan subtitle.
+    d.rounded_rectangle((48, 1740, 1032, 1760), 10, fill=(5, 20, 45, 110))
+    d.rounded_rectangle((48, 1740, 48 + int(984 * number / 5), 1760), 10, fill=(60, 165, 255, 210))
     im.save(path)
 
 def pixabay_video(api_key, query, destination, used_ids):
@@ -442,7 +434,7 @@ def main():
     srt_file = output_dir / "subtitles.srt"
     create_subtitles(topic, duration, srt_file)
     # Burn subtitles into the MP4 for social platforms; also keep SRT as separate artifact.
-    srt_filter = "subtitles=output/subtitles.srt:force_style='FontName=DejaVu Sans,FontSize=22,PrimaryColour=&H00FFFFFF,OutlineColour=&H80000000,BorderStyle=3,Outline=2,Shadow=0,MarginV=120'"
+    srt_filter = "subtitles=output/subtitles.srt:force_style='FontName=DejaVu Sans,FontSize=42,Bold=1,PrimaryColour=&H00FFFFFF,OutlineColour=&H00102030,BorderStyle=1,Outline=4,Shadow=1,MarginL=100,MarginR=100,MarginV=260,Alignment=2'"
     run_cmd([
         "ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(concat), "-i", str(audio),
         "-vf", srt_filter, "-map", "0:v:0", "-map", "1:a:0", "-c:v", "libx264", "-preset", "ultrafast", "-crf", "24", "-c:a", "aac", "-b:a", "128k",
