@@ -318,6 +318,44 @@ def quality_control_video(video_path):
     print(f"QC UKURAN FILE: {video_path.stat().st_size / (1024 * 1024):.1f} MB")
 
 
+
+def create_subtitles(topic, scene_duration, output_file):
+    """Create a timed SRT from scene captions as an initial, reviewable subtitle track."""
+    def stamp(seconds):
+        millis = int(round(seconds * 1000))
+        h, millis = divmod(millis, 3600000)
+        m, millis = divmod(millis, 60000)
+        s, millis = divmod(millis, 1000)
+        return f"{h:02}:{m:02}:{s:02},{millis:03}"
+    lines, t = [], 0.0
+    for index, (heading, subtitle) in enumerate(topic["scenes"], 1):
+        end = t + scene_duration
+        lines.extend([str(index), f"{stamp(t)} --> {stamp(end)}", heading + "\\n" + subtitle, ""])
+        t = end
+    Path(output_file).write_text("\\n".join(lines), encoding="utf-8")
+    print(f"SUBTITLE SRT: {output_file}")
+
+
+def create_cover(video_file, topic_title, cover_file):
+    """Extract a clean video frame and compose a high-contrast title cover."""
+    frame = Path(cover_file).with_suffix(".frame.jpg")
+    run_cmd(["ffmpeg", "-y", "-ss", "1", "-i", str(video_file), "-frames:v", "1", str(frame)])
+    im = Image.open(frame).convert("RGB")
+    im = im.resize((W, H))
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle((55, 120, 1025, 620), 42, fill=(4, 16, 38, 225), outline=(0, 170, 255), width=5)
+    d.text((100, 170), "AI PINTAR", font=get_font(44, True), fill=(80, 210, 255))
+    y = 265
+    for line in wrap(d, topic_title, get_font(68, True), 840)[:4]:
+        d.text((100, y), line, font=get_font(68, True), fill=(255, 255, 255), stroke_width=3, stroke_fill=(5, 15, 30))
+        y += 88
+    d.rounded_rectangle((55, 1750, 1025, 1840), 28, fill=(0, 90, 165))
+    d.text((100, 1775), "BELAJAR AI • TEKNOLOGI • DIGITAL", font=get_font(30, True), fill=(255, 255, 255))
+    im.save(cover_file, quality=92)
+    frame.unlink(missing_ok=True)
+    print(f"COVER: {cover_file}")
+
+
 async def create_voice(text, output_file):
     """Buat narasi dengan retry jika layanan Edge TTS sementara tidak terjangkau."""
     last_error = None
@@ -401,12 +439,18 @@ def main():
             f.write(f"file '{clip.resolve()}'\n")
 
     output = output_dir / "ai_pintar_video.mp4"
+    srt_file = output_dir / "subtitles.srt"
+    create_subtitles(topic, duration, srt_file)
+    # Burn subtitles into the MP4 for social platforms; also keep SRT as separate artifact.
+    srt_filter = "subtitles=output/subtitles.srt:force_style='FontName=DejaVu Sans,FontSize=22,PrimaryColour=&H00FFFFFF,OutlineColour=&H80000000,BorderStyle=3,Outline=2,Shadow=0,MarginV=120'"
     run_cmd([
         "ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(concat), "-i", str(audio),
-        "-map", "0:v:0", "-map", "1:a:0", "-c:v", "copy", "-c:a", "aac", "-b:a", "128k",
+        "-vf", srt_filter, "-map", "0:v:0", "-map", "1:a:0", "-c:v", "libx264", "-preset", "ultrafast", "-crf", "24", "-c:a", "aac", "-b:a", "128k",
         "-shortest", "-movflags", "+faststart", str(output)
     ])
     quality_control_video(output)
+    cover_file = output_dir / "cover.jpg"
+    create_cover(output, topic["title"], cover_file)
     history_file.write_text(
         json.dumps(sorted(used_ids), ensure_ascii=False, indent=2),
         encoding="utf-8"
