@@ -311,6 +311,19 @@ def quality_control_video(video_path):
 
 def create_subtitles(topic, scene_duration, output_file):
     """Create controlled ASS subtitles with wrapping and safe-zone placement."""
+    if Path(output_file).suffix.lower() == ".srt":
+        def srt_stamp(seconds):
+            ms = int(round(seconds * 1000))
+            h, ms = divmod(ms, 3600000); m, ms = divmod(ms, 60000); s, ms = divmod(ms, 1000)
+            return f"{h:02}:{m:02}:{s:02},{ms:03}"
+        blocks, t = [], 0.0
+        for i, (heading, subtitle) in enumerate(topic["scenes"], 1):
+            end = t + scene_duration
+            blocks.append(f"{i}\\n{srt_stamp(t)} --> {srt_stamp(end)}\\n{heading.strip()}\\n{subtitle.strip()}")
+            t = end
+        Path(output_file).write_text("\\n\\n".join(blocks) + "\\n", encoding="utf-8")
+        print(f"SUBTITLE SRT: {output_file}")
+        return
     def stamp(seconds):
         cs = int(round(seconds * 100))
         h, cs = divmod(cs, 360000)
@@ -437,6 +450,7 @@ def main():
     output = output_dir / "ai_pintar_video.mp4"
     ass_file = output_dir / "subtitles.ass"
     create_subtitles(topic, duration, ass_file)
+    create_subtitles(topic, duration, output_dir / "subtitles.srt")
     # Burn controlled ASS captions; keep the ASS file as a review artifact.
     srt_filter = "subtitles=output/subtitles.ass"
     run_cmd([
