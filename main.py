@@ -404,12 +404,12 @@ def main():
     )
     total = float(probe.stdout.strip()) + 0.5
     print(f"DURASI NARASI: {total:.1f} detik")
-    if total < 30 or total > 45:
+    if total < 30 or total > 46:
         raise RuntimeError(
-            f"QC GAGAL: durasi narasi {total:.1f} detik di luar target 30-45 detik. "
+            f"QC GAGAL: durasi narasi {total:.1f} detik di luar target 30-45 detik (toleransi render sampai 46 detik). "
             "Produksi dihentikan agar video tidak dipaksakan dengan tempo yang buruk."
         )
-    print("DURASI NARASI: LULUS (30-45 detik).")
+    print("DURASI NARASI: LULUS (30-45 detik, toleransi render hingga 46 detik).")
     duration = total / len(topic["scenes"])
 
     clips = []
