@@ -132,9 +132,7 @@ def make_overlay(number, heading, subtitle, path):
     # Branding kecil di zona atas, tanpa panel teks besar yang menutupi footage.
     d.rounded_rectangle((48, 72, 560, 158), 28, fill=(5, 20, 45, 150), outline=(60, 165, 255, 150), width=2)
     d.text((82, 98), "AI PINTAR  •  EDUKASI AI", font=get_font(30, True), fill=(235, 247, 255, 255))
-    # Penanda scene minimal; menghindari duplikasi teks dengan subtitle.
-    d.rounded_rectangle((48, 1740, 1032, 1760), 10, fill=(5, 20, 45, 110))
-    d.rounded_rectangle((48, 1740, 48 + int(984 * number / 5), 1760), 10, fill=(60, 165, 255, 210))
+    # Progress bar dihapus agar footage tetap bersih.
     im.save(path)
 
 def pixabay_video(api_key, query, destination, used_ids):
@@ -312,21 +310,22 @@ def quality_control_video(video_path):
 
 
 def create_subtitles(topic, scene_duration, output_file):
-    """Create a timed SRT from scene captions as an initial, reviewable subtitle track."""
+    """Create controlled ASS subtitles with wrapping and safe-zone placement."""
     def stamp(seconds):
-        millis = int(round(seconds * 1000))
-        h, millis = divmod(millis, 3600000)
-        m, millis = divmod(millis, 60000)
-        s, millis = divmod(millis, 1000)
-        return f"{h:02}:{m:02}:{s:02},{millis:03}"
-    lines, t = [], 0.0
-    for index, (heading, subtitle) in enumerate(topic["scenes"], 1):
+        cs = int(round(seconds * 100))
+        h, cs = divmod(cs, 360000)
+        m, cs = divmod(cs, 6000)
+        s, cs = divmod(cs, 100)
+        return f"{h}:{m:02}:{s:02}.{cs:02}"
+    lines = ["[Script Info]", "ScriptType: v4.00+", "PlayResX: 1080", "PlayResY: 1920", "ScaledBorderAndShadow: yes", "WrapStyle: 2", "", "[V4+ Styles]", "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding", "Style: Default,DejaVu Sans,34,&H00FFFFFF,&H0000FFFF,&H00102030,&H64000000,1,0,0,0,100,100,0,0,1,3,1,2,90,90,250,1", "", "[Events]", "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"]
+    t = 0.0
+    for heading, subtitle in topic["scenes"]:
         end = t + scene_duration
-        lines.extend([str(index), f"{stamp(t)} --> {stamp(end)}", heading + "\n" + subtitle, ""])
+        text = heading.strip().replace("{", "\\{").replace("}", "\\}") + "\\N" + subtitle.strip().replace("{", "\\{").replace("}", "\\}")
+        lines.append(f"Dialogue: 0,{stamp(t)},{stamp(end)},Default,,0,0,0,,{text}")
         t = end
-    Path(output_file).write_text("\n".join(lines), encoding="utf-8")
-    print(f"SUBTITLE SRT: {output_file}")
-
+    Path(output_file).write_text("\\n".join(lines) + "\\n", encoding="utf-8")
+    print(f"SUBTITLE ASS: {output_file}")
 
 def create_cover(video_file, topic_title, cover_file):
     """Extract a clean video frame and compose a high-contrast title cover."""
@@ -436,10 +435,10 @@ def main():
             f.write(f"file '{clip.resolve()}'\n")
 
     output = output_dir / "ai_pintar_video.mp4"
-    srt_file = output_dir / "subtitles.srt"
-    create_subtitles(topic, duration, srt_file)
-    # Burn subtitles into the MP4 for social platforms; also keep SRT as separate artifact.
-    srt_filter = "subtitles=output/subtitles.srt:force_style='FontName=DejaVu Sans,FontSize=42,Bold=1,PrimaryColour=&H00FFFFFF,OutlineColour=&H00102030,BorderStyle=1,Outline=4,Shadow=1,MarginL=100,MarginR=100,MarginV=260,Alignment=2'"
+    ass_file = output_dir / "subtitles.ass"
+    create_subtitles(topic, duration, ass_file)
+    # Burn controlled ASS captions; keep the ASS file as a review artifact.
+    srt_filter = "subtitles=output/subtitles.ass"
     run_cmd([
         "ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(concat), "-i", str(audio),
         "-vf", srt_filter, "-map", "0:v:0", "-map", "1:a:0", "-c:v", "libx264", "-preset", "ultrafast", "-crf", "24", "-c:a", "aac", "-b:a", "128k",
@@ -447,7 +446,7 @@ def main():
     ])
     quality_control_video(output)
     cover_file = output_dir / "cover.jpg"
-    create_cover(output, topic["title"], cover_file)
+    create_cover(clips[0], topic["title"], cover_file)
     history_file.write_text(
         json.dumps(sorted(used_ids), ensure_ascii=False, indent=2),
         encoding="utf-8"
