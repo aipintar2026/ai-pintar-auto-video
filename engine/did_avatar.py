@@ -24,7 +24,7 @@ def _check(response, step):
     return response
 
 
-def create_avatar_video(audio_path, output, source_url=None, api_key=None, timeout=600):
+def create_avatar_video(audio_path, output, source_url=None, api_key=None, timeout=1800):
     key = api_key or os.getenv("DID_API_KEY")
     image = source_url or os.getenv("DID_SOURCE_URL")
     if not key:
@@ -39,31 +39,37 @@ def create_avatar_video(audio_path, output, source_url=None, api_key=None, timeo
         raise RuntimeError("D-ID: audio melewati batas upload 6 MB.")
     target.parent.mkdir(parents=True, exist_ok=True)
 
-    # Upload narration, then use the returned provider-hosted URL in AudioScript.
-    with audio.open("rb") as fh:
-        r = requests.post(API + "/audios", headers=_headers(key),
-                         files={"audio": (audio.name, fh, "audio/mpeg")}, timeout=60)
-    _check(r, "upload audio")
-    try:
-        audio_data = r.json()
-    except ValueError as exc:
-        raise RuntimeError(f"D-ID upload audio: respons bukan JSON (HTTP {r.status_code}).") from exc
-    audio_url = audio_data.get("url") or audio_data.get("audio_url")
-    if not audio_url:
-        raise RuntimeError(f"D-ID upload audio: respons tidak berisi URL audio (keys={list(audio_data.keys())}).")
-
-    # Keep the payload minimal to avoid unsupported config parameters.
-    payload = {"source_url": image, "script": {"type": "audio", "audio_url": audio_url}}
-    r = requests.post(API + "/talks", headers={**_headers(key), "content-type": "application/json"},
-                      json=payload, timeout=60)
-    _check(r, "create talk")
-    try:
-        job = r.json()
-    except ValueError as exc:
-        raise RuntimeError(f"D-ID create talk: respons bukan JSON (HTTP {r.status_code}).") from exc
-    talk_id = job.get("id")
+    # Persist the talk ID so a timed-out run resumes polling instead of creating
+    # another paid job. The checkpoint is stored beside the requested output.
+    checkpoint = target.with_suffix(".talk_id.txt")
+    talk_id = checkpoint.read_text(encoding="utf-8").strip() if checkpoint.exists() else ""
     if not talk_id:
-        raise RuntimeError(f"D-ID create talk: respons tidak berisi job ID (keys={list(job.keys())}).")
+        # Upload narration, then use the returned provider-hosted URL in AudioScript.
+        with audio.open("rb") as fh:
+            r = requests.post(API + "/audios", headers=_headers(key),
+                             files={"audio": (audio.name, fh, "audio/mpeg")}, timeout=60)
+        _check(r, "upload audio")
+        try:
+            audio_data = r.json()
+        except ValueError as exc:
+            raise RuntimeError(f"D-ID upload audio: respons bukan JSON (HTTP {r.status_code).") from exc
+        audio_url = audio_data.get("url") or audio_data.get("audio_url")
+        if not audio_url:
+            raise RuntimeError(f"D-ID upload audio: respons tidak berisi URL audio (keys={list(audio_data.keys())}).")
+        payload = {"source_url": image, "script": {"type": "audio", "audio_url": audio_url}}
+        r = requests.post(API + "/talks", headers={**_headers(key), "content-type": "application/json"},
+                          json=payload, timeout=60)
+        _check(r, "create talk")
+        try:
+            job = r.json()
+        except ValueError as exc:
+            raise RuntimeError(f"D-ID create talk: respons bukan JSON (HTTP {r.status_code}).") from exc
+        talk_id = job.get("id")
+        if not talk_id:
+            raise RuntimeError(f"D-ID create talk: respons tidak berisi job ID (keys={list(job.keys())}).")
+        checkpoint.write_text(talk_id, encoding="utf-8")
+    else:
+        print(f"Resuming existing D-ID talk {talk_id}; no new talk will be created.")
 
     deadline = time.monotonic() + timeout
     while time.monotonic() < deadline:
@@ -89,10 +95,11 @@ def create_avatar_video(audio_path, output, source_url=None, api_key=None, timeo
                     temp.unlink(missing_ok=True)
                     raise RuntimeError("D-ID video terlalu kecil.")
                 temp.replace(target)
+            checkpoint.unlink(missing_ok=True)
             return {"provider": "D-ID", "talk_id": talk_id, "status": "done",
                     "video": str(target), "bytes": target.stat().st_size}
         if status in ("error", "rejected"):
             error_detail = data.get("error") or data.get("message") or status
             raise RuntimeError("D-ID talk gagal: " + str(error_detail)[:1500])
         time.sleep(8)
-    raise TimeoutError(f"D-ID processing timeout untuk talk {talk_id}; cek job di dashboard sebelum retry.")
+    raise TimeoutError(f"D-ID processing timeout untuk talk {talk_id}; ID disimpan di {checkpoint}, run berikutnya akan melanjutkan job ini tanpa membuat talk baru.")
