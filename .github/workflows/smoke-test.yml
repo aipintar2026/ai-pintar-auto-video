@@ -1,0 +1,31 @@
+name: AI PINTAR Pipeline Smoke Tests
+on:
+  pull_request:
+    paths:
+      - "main.py"
+      - "story_video/**"
+      - "requirements.txt"
+      - ".github/workflows/smoke-test.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install FFmpeg and Python requirements
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+      - name: Compile source files
+        run: |
+          python -m py_compile main.py story_video/assemble_draft.py
+      - name: Smoke test topics and subtitles
+        run: python tests/smoke_test.py
