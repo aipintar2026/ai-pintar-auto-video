@@ -26,6 +26,30 @@ def probe_video(path: str):
     return {"duration": duration, "resolution": "1080x1920", "audio": True, "bytes": p.stat().st_size, "video_codec": vids[0].get("codec_name"), "audio_codec": auds[0].get("codec_name")}
 
 
+
+
+def validate_presenter_video(path: str):
+    """Validate the raw D-ID presenter clip without imposing final canvas dimensions."""
+    p = Path(path)
+    if not p.exists() or p.stat().st_size < 100_000:
+        raise RuntimeError("QC presenter: file hilang atau terlalu kecil.")
+    result = subprocess.run([
+        "ffprobe", "-v", "error", "-show_entries",
+        "format=duration:stream=codec_type,width,height,codec_name", "-of", "json", str(p)
+    ], capture_output=True, text=True, check=True)
+    data = json.loads(result.stdout)
+    duration = float(data.get("format", {}).get("duration", 0))
+    vids = [s for s in data.get("streams", []) if s.get("codec_type") == "video"]
+    if not vids:
+        raise RuntimeError("QC presenter: stream video tidak ditemukan.")
+    if duration <= 0:
+        raise RuntimeError("QC presenter: durasi video tidak valid.")
+    width, height = int(vids[0].get("width", 0)), int(vids[0].get("height", 0))
+    if width <= 0 or height <= 0:
+        raise RuntimeError("QC presenter: dimensi video tidak valid.")
+    return {"duration": duration, "resolution": f"{width}x{height}", "bytes": p.stat().st_size}
+
+
 def _validate_srt(path: Path, video_duration=None):
     text = path.read_text(encoding="utf-8").strip()
     blocks = [b for b in re.split(r"\n\s*\n", text) if b.strip()]
