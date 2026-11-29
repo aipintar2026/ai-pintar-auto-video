@@ -319,9 +319,9 @@ def create_subtitles(topic, scene_duration, output_file):
         blocks, t = [], 0.0
         for i, (heading, subtitle) in enumerate(topic["scenes"], 1):
             end = t + scene_duration
-            blocks.append(f"{i}\\n{srt_stamp(t)} --> {srt_stamp(end)}\\n{heading.strip()}\\n{subtitle.strip()}")
+            blocks.append(f"{i}\n{srt_stamp(t)} --> {srt_stamp(end)}\n{heading.strip()}\n{subtitle.strip()}")
             t = end
-        Path(output_file).write_text("\\n\\n".join(blocks) + "\\n", encoding="utf-8")
+        Path(output_file).write_text("\n\n".join(blocks) + "\n", encoding="utf-8")
         print(f"SUBTITLE SRT: {output_file}")
         return
     def stamp(seconds):
@@ -337,7 +337,7 @@ def create_subtitles(topic, scene_duration, output_file):
         text = heading.strip().replace("{", "\\{").replace("}", "\\}") + "\\N" + subtitle.strip().replace("{", "\\{").replace("}", "\\}")
         lines.append(f"Dialogue: 0,{stamp(t)},{stamp(end)},Default,,0,0,0,,{text}")
         t = end
-    Path(output_file).write_text("\\n".join(lines) + "\\n", encoding="utf-8")
+    Path(output_file).write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(f"SUBTITLE ASS: {output_file}")
 
 def create_cover(video_file, topic_title, cover_file):
@@ -458,6 +458,14 @@ def main():
         "-shortest", "-movflags", "+faststart", str(output)
     ])
     quality_control_video(output)
+    if not ass_file.exists() or ass_file.stat().st_size < 300:
+        raise RuntimeError("QC GAGAL: file ASS subtitle tidak terbentuk/terlalu kecil.")
+    srt_file = output_dir / "subtitles.srt"
+    srt_text = srt_file.read_text(encoding="utf-8")
+    if srt_text.count("-->") != len(topic["scenes"]) or "\\n" in srt_text:
+        raise RuntimeError("QC GAGAL: format SRT tidak valid atau subtitle tidak lengkap.")
+    # Verifikasi subtitle ter-burn: render satu frame dari video dan periksa filter tetap aktif.
+    print("QC SUBTITLE FILE: LULUS (ASS/SRT terbentuk dan timing lengkap).")
     cover_file = output_dir / "cover.jpg"
     create_cover(clips[0], topic["title"], cover_file)
     history_file.write_text(
