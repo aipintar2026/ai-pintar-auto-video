@@ -330,9 +330,9 @@ def create_subtitles(topic, scene_duration, output_file):
     lines, t = [], 0.0
     for index, (heading, subtitle) in enumerate(topic["scenes"], 1):
         end = t + scene_duration
-        lines.extend([str(index), f"{stamp(t)} --> {stamp(end)}", heading + "\\n" + subtitle, ""])
+        lines.extend([str(index), f"{stamp(t)} --> {stamp(end)}", heading + "\n" + subtitle, ""])
         t = end
-    Path(output_file).write_text("\\n".join(lines), encoding="utf-8")
+    Path(output_file).write_text("\n".join(lines), encoding="utf-8")
     print(f"SUBTITLE SRT: {output_file}")
 
 
