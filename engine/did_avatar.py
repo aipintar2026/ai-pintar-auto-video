@@ -52,7 +52,7 @@ def create_avatar_video(audio_path, output, source_url=None, api_key=None, timeo
         try:
             audio_data = r.json()
         except ValueError as exc:
-            raise RuntimeError(f"D-ID upload audio: respons bukan JSON (HTTP {r.status_code).") from exc
+            raise RuntimeError(f"D-ID upload audio: respons bukan JSON (HTTP {r.status_code}).") from exc
         audio_url = audio_data.get("url") or audio_data.get("audio_url")
         if not audio_url:
             raise RuntimeError(f"D-ID upload audio: respons tidak berisi URL audio (keys={list(audio_data.keys())}).")
