@@ -58,10 +58,13 @@ jobs:
           path: |
             output/ai_pintar_video.mp4
             output/caption.txt
+            output/subtitles.srt
+            output/cover.jpg
           if-no-files-found: error
           retention-days: 7
 
       - name: Upload video ke Cloudinary dan jadwalkan Facebook serta TikTok melalui Buffer
+        if: ${{ vars.AI_PINTAR_PUBLISH_ENABLED == 'true' }}
         env:
           CLOUDINARY_CLOUD_NAME: ${{ secrets.CLOUDINARY_CLOUD_NAME }}
           CLOUDINARY_API_KEY: ${{ secrets.CLOUDINARY_API_KEY }}

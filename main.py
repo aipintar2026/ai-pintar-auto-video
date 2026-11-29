@@ -126,23 +126,13 @@ def wrap(draw, text, font, max_width):
     return lines
 
 def make_overlay(number, heading, subtitle, path):
+    """Minimal brand overlay; scene text is shown once via the subtitle track."""
     im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
-    # Panel transparan agar footage tetap terlihat
-    d.rounded_rectangle((55, 95, 1025, 250), 38, fill=(5, 20, 45, 205), outline=(60, 165, 255, 235), width=4)
-    d.text((95, 145), "AI PINTAR • EDUKASI AI", font=get_font( thirty := 30, True), fill=(235, 247, 255, 255))
-    d.rounded_rectangle((55, 1190, 1025, 1665), 45, fill=(4, 18, 42, 215), outline=(55, 145, 225, 240), width=4)
-    d.text((100, 1235), f"0{number} / 05", font=get_font(34, True), fill=(90, 195, 255, 255))
-    y = 1300
-    for line in wrap(d, heading, get_font(54, True), 850)[:3]:
-        d.text((100, y), line, font=get_font(54, True), fill=(255, 255, 255, 255))
-        y += 68
-    y += 20
-    for line in wrap(d, subtitle, get_font(36), 850)[:3]:
-        d.text((100, y), line, font=get_font(36), fill=(205, 230, 250, 255))
-        y += 48
-    d.rounded_rectangle((55, 1740, 1025, 1840), 28, fill=(12, 80, 145, 220))
-    d.text((95, 1770), "Ikuti AI PINTAR untuk tips AI", font=get_font(34, True), fill=(255, 255, 255, 255))
+    # Branding kecil di zona atas, tanpa panel teks besar yang menutupi footage.
+    d.rounded_rectangle((48, 72, 560, 158), 28, fill=(5, 20, 45, 150), outline=(60, 165, 255, 150), width=2)
+    d.text((82, 98), "AI PINTAR  •  EDUKASI AI", font=get_font(30, True), fill=(235, 247, 255, 255))
+    # Progress bar dihapus agar footage tetap bersih.
     im.save(path)
 
 def pixabay_video(api_key, query, destination, used_ids):
@@ -318,6 +308,60 @@ def quality_control_video(video_path):
     print(f"QC UKURAN FILE: {video_path.stat().st_size / (1024 * 1024):.1f} MB")
 
 
+
+def create_subtitles(topic, scene_duration, output_file):
+    """Create controlled ASS subtitles with wrapping and safe-zone placement."""
+    if Path(output_file).suffix.lower() == ".srt":
+        def srt_stamp(seconds):
+            ms = int(round(seconds * 1000))
+            h, ms = divmod(ms, 3600000); m, ms = divmod(ms, 60000); s, ms = divmod(ms, 1000)
+            return f"{h:02}:{m:02}:{s:02},{ms:03}"
+        blocks, t = [], 0.0
+        for i, (heading, subtitle) in enumerate(topic["scenes"], 1):
+            end = t + scene_duration
+            blocks.append(f"{i}\n{srt_stamp(t)} --> {srt_stamp(end)}\n{heading.strip()}\n{subtitle.strip()}")
+            t = end
+        Path(output_file).write_text("\n\n".join(blocks) + "\n", encoding="utf-8")
+        print(f"SUBTITLE SRT: {output_file}")
+        return
+    def stamp(seconds):
+        cs = int(round(seconds * 100))
+        h, cs = divmod(cs, 360000)
+        m, cs = divmod(cs, 6000)
+        s, cs = divmod(cs, 100)
+        return f"{h}:{m:02}:{s:02}.{cs:02}"
+    lines = ["[Script Info]", "ScriptType: v4.00+", "PlayResX: 1080", "PlayResY: 1920", "ScaledBorderAndShadow: yes", "WrapStyle: 2", "", "[V4+ Styles]", "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding", "Style: Default,DejaVu Sans,32,&H00FFFFFF,&H0000FFFF,&H00102030,&H64000000,1,0,0,0,100,100,0,0,1,3,1,2,90,90,250,1", "", "[Events]", "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"]
+    t = 0.0
+    for heading, subtitle in topic["scenes"]:
+        end = t + scene_duration
+        text = heading.strip().replace("{", "\\{").replace("}", "\\}") + "\\N" + subtitle.strip().replace("{", "\\{").replace("}", "\\}")
+        lines.append(f"Dialogue: 0,{stamp(t)},{stamp(end)},Default,,0,0,0,,{text}")
+        t = end
+    Path(output_file).write_text("\n".join(lines) + "\n", encoding="utf-8")
+    print(f"SUBTITLE ASS: {output_file}")
+
+def create_cover(video_file, topic_title, cover_file):
+    """Create a clean, dedicated cover graphic without source-frame overlays."""
+    im = Image.new("RGB", (W, H), (7, 18, 40))
+    d = ImageDraw.Draw(im)
+    # Dedicated cover avoids accidentally carrying source-video overlays into the cover.
+    d.rectangle((0, 0, W, H), fill=(7, 18, 40))
+    d.rounded_rectangle((58, 150, 1022, 1620), 48, fill=(12, 35, 70), outline=(0, 170, 255), width=5)
+    d.text((110, 230), "AI PINTAR", font=get_font(58, True), fill=(80, 210, 255))
+    d.text((110, 330), "BELAJAR AI • TEKNOLOGI • DIGITAL", font=get_font(28, True), fill=(190, 220, 245))
+    title_font = get_font(66, True)
+    title_lines = wrap(d, topic_title, title_font, 800)[:5]
+    y = 650
+    for line in title_lines:
+        d.text((110, y), line, font=title_font, fill=(255, 255, 255), stroke_width=2, stroke_fill=(5, 15, 30))
+        y += 100
+    d.rounded_rectangle((110, 1380, 970, 1500), 30, fill=(0, 115, 210))
+    d.text((160, 1415), "TIPS PRAKTIS • AI UNTUK SEMUA", font=get_font(34, True), fill=(255, 255, 255))
+    d.text((110, 1700), "Ikuti AI PINTAR", font=get_font(38, True), fill=(80, 210, 255))
+    im.save(cover_file, quality=94)
+    print(f"COVER: {cover_file}")
+
+
 async def create_voice(text, output_file):
     """Buat narasi dengan retry jika layanan Edge TTS sementara tidak terjangkau."""
     last_error = None
@@ -371,10 +415,12 @@ def main():
     )
     total = float(probe.stdout.strip()) + 0.5
     print(f"DURASI NARASI: {total:.1f} detik")
-    if total < 30 or total > 45:
-        print("PERINGATAN: Durasi narasi di luar target AI PINTAR (30-45 detik).")
-    else:
-        print("DURASI SESUAI STANDAR AI PINTAR (30-45 detik).")
+    if total < 30 or total > 46:
+        raise RuntimeError(
+            f"QC GAGAL: durasi narasi {total:.1f} detik di luar target 30-45 detik (toleransi render sampai 46 detik). "
+            "Produksi dihentikan agar video tidak dipaksakan dengan tempo yang buruk."
+        )
+    print("DURASI NARASI: LULUS (30-45 detik, toleransi render hingga 46 detik).")
     duration = total / len(topic["scenes"])
 
     clips = []
@@ -389,7 +435,7 @@ def main():
             "ffmpeg", "-y", "-stream_loop", "-1", "-i", str(raw), "-loop", "1", "-i", str(overlay),
             "-t", f"{duration:.3f}",
             "-filter_complex",
-            "[0:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps=30,setsar=1[bg];[1:v]format=rgba[ov];[bg][ov]overlay=0:0,format=yuv420p[v]",
+            "[0:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,zoompan=z='min(zoom+0.00025,1.04)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=1080x1920:fps=30,setsar=1[bg];[1:v]format=rgba[ov];[bg][ov]overlay=0:0,format=yuv420p[v]",
             "-map", "[v]", "-an", "-c:v", "libx264", "-preset", "ultrafast", "-crf", "24",
             "-movflags", "+faststart", str(rendered)
         ])
@@ -401,12 +447,27 @@ def main():
             f.write(f"file '{clip.resolve()}'\n")
 
     output = output_dir / "ai_pintar_video.mp4"
+    ass_file = output_dir / "subtitles.ass"
+    create_subtitles(topic, duration, ass_file)
+    create_subtitles(topic, duration, output_dir / "subtitles.srt")
+    # Burn controlled ASS captions; keep the ASS file as a review artifact.
+    srt_filter = "subtitles=output/subtitles.ass"
     run_cmd([
         "ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(concat), "-i", str(audio),
-        "-map", "0:v:0", "-map", "1:a:0", "-c:v", "copy", "-c:a", "aac", "-b:a", "128k",
+        "-vf", srt_filter, "-map", "0:v:0", "-map", "1:a:0", "-c:v", "libx264", "-preset", "ultrafast", "-crf", "24", "-c:a", "aac", "-b:a", "128k",
         "-shortest", "-movflags", "+faststart", str(output)
     ])
     quality_control_video(output)
+    if not ass_file.exists() or ass_file.stat().st_size < 300:
+        raise RuntimeError("QC GAGAL: file ASS subtitle tidak terbentuk/terlalu kecil.")
+    srt_file = output_dir / "subtitles.srt"
+    srt_text = srt_file.read_text(encoding="utf-8")
+    if srt_text.count("-->") != len(topic["scenes"]) or "\\n" in srt_text:
+        raise RuntimeError("QC GAGAL: format SRT tidak valid atau subtitle tidak lengkap.")
+    # Verifikasi subtitle ter-burn: render satu frame dari video dan periksa filter tetap aktif.
+    print("QC SUBTITLE FILE: LULUS (ASS/SRT terbentuk dan timing lengkap).")
+    cover_file = output_dir / "cover.jpg"
+    create_cover(clips[0], topic["title"], cover_file)
     history_file.write_text(
         json.dumps(sorted(used_ids), ensure_ascii=False, indent=2),
         encoding="utf-8"

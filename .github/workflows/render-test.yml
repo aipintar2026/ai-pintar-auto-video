@@ -1,0 +1,36 @@
+name: Story Video Render Integration Test
+on:
+  pull_request:
+    paths:
+      - "story_video/**"
+      - ".github/workflows/render-test.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  render-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          python -m pip install --upgrade pip
+          python -m pip install Pillow
+      - name: Create test assets and manifest
+        run: python story_video/create_test_assets.py
+      - name: Render short MP4
+        run: python story_video/assemble_draft.py story_video/testdata/manifest.json --output output/test_draft.mp4 --size 360x640
+      - name: Validate output video
+        run: |
+          ffprobe -v error -show_entries stream=codec_type,width,height -show_entries format=duration -of json output/test_draft.mp4
+          test -s output/test_draft.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ai-pintar-render-test
+          path: output/test_draft.mp4
