@@ -19,82 +19,1024 @@ API_URL = "https://pixabay.com/api/videos/"
 
 TOPICS = [
     {
-        "title": "JANGAN BAGIKAN DATA PRIBADI KE AI",
-        "queries": ["person using smartphone", "cyber security computer", "digital privacy technology", "computer data protection", "person using laptop"],
-        "scenes": [
-            ("GUNAKAN CHATBOT DENGAN BIJAK", "AI bisa membantu, tetapi tetap perlu waspada."),
-            ("JAGA DATA PRIBADI", "Jangan masukkan nomor KTP, PIN, atau kata sandi."),
-            ("RAHASIA TETAP RAHASIA", "Hindari membagikan data rekening dan dokumen rahasia."),
-            ("PERIKSA PRIVASI", "Setiap layanan AI punya kebijakan data yang berbeda."),
-            ("GUNAKAN AI DENGAN AMAN", "Samarkan informasi sensitif sebelum digunakan.")
+        "title": "AI UNTUK MERANGKUM RAPAT",
+        "queries": [
+            "person untuk merangkum rapat",
+            "untuk merangkum rapat laptop",
+            "technology untuk merangkum rapat",
+            "untuk merangkum rapat office",
+            "digital untuk merangkum rapat"
         ],
-        "voice": "Saat menggunakan chatbot AI, jangan langsung memasukkan semua informasi pribadi. Hindari membagikan nomor KTP, PIN, kata sandi, alamat lengkap, atau data rekening. Informasi seperti ini bisa berisiko jika tersebar atau digunakan dengan cara yang tidak tepat. Sebelum memakai sebuah layanan AI, baca pengaturan dan kebijakan privasinya. Jika perlu menjelaskan masalah, samarkan nama dan data sensitif terlebih dahulu. Ingat, AI boleh membantu pekerjaanmu, tetapi keamanan data tetap tanggung jawab kita. Ikuti AI PINTAR untuk belajar AI dengan aman.",
-        "caption": "Jangan sembarangan membagikan data pribadi ke chatbot AI. Lindungi KTP, PIN, kata sandi, dan data rekening. Gunakan AI dengan aman! #AIPINTAR #TipsAI #KeamananDigital"
+        "scenes": [
+            [
+                "KENALI MASALAH",
+                "Topik hari ini: ai untuk merangkum rapat."
+            ],
+            [
+                "TENTUKAN LANGKAH",
+                "Susun cara menggunakan AI secara terarah."
+            ],
+            [
+                "GUNAKAN DENGAN BIJAK",
+                "Berikan konteks yang aman dan relevan."
+            ],
+            [
+                "PERIKSA HASIL",
+                "Validasi informasi sebelum digunakan."
+            ],
+            [
+                "TERAPKAN DENGAN AMAN",
+                "Gunakan hasil setelah ditinjau."
+            ]
+        ],
+        "voice": "Gunakan AI untuk merapikan catatan rapat menjadi keputusan dan daftar tugas. Jangan masukkan catatan rahasia, dan cocokkan rangkuman dengan catatan asli.",
+        "caption": "AI UNTUK MERANGKUM RAPAT. Pelajari cara memanfaatkan AI secara praktis, aman, dan bijak. #AIPINTAR #BelajarAI #TipsAI"
     },
     {
-        "title": "AI BISA MEMBANTU PEKERJAAN",
-        "queries": ["person working on laptop office", "artificial intelligence technology", "typing on computer keyboard", "business data computer screen", "person using computer"],
-        "scenes": [
-            ("KERJA LEBIH CERDAS", "Manfaatkan AI sebagai alat bantu."),
-            ("CARI IDE LEBIH CEPAT", "Minta AI membantu menemukan inspirasi."),
-            ("SUSUN TULISAN", "Buat draf pesan, laporan, dan rangkuman."),
-            ("RINGKAS INFORMASI", "Pahami informasi panjang dengan lebih mudah."),
-            ("TETAP PERIKSA HASILNYA", "AI membantu, keputusan tetap di tanganmu.")
+        "title": "BUAT CV LEBIH TERSTRUKTUR DENGAN AI",
+        "queries": [
+            "person buat cv lebih terstruktur ai",
+            "buat cv lebih terstruktur ai laptop",
+            "technology buat cv lebih terstruktur ai",
+            "buat cv lebih terstruktur ai office",
+            "digital buat cv lebih terstruktur ai"
         ],
-        "voice": "AI dapat membantu pekerjaan sehari-hari, bukan hanya untuk menjawab pertanyaan. Kamu bisa memakainya untuk mencari ide, membuat kerangka laporan, menyusun pesan, merangkum bacaan, atau menyiapkan daftar pekerjaan. Agar hasilnya lebih sesuai, jelaskan tujuan, konteks, dan bentuk jawaban yang kamu inginkan. Misalnya, minta AI membuat rangkuman dalam lima poin dengan bahasa sederhana. Setelah itu, baca dan periksa kembali hasilnya. AI adalah alat bantu, bukan pengganti penilaian manusia. Gunakan waktumu lebih efektif bersama AI. Ikuti AI PINTAR untuk belajar dari dasar.",
-        "caption": "AI bisa membantu pekerjaan sehari-hari, mulai dari mencari ide hingga merangkum informasi. Tetap periksa hasilnya! #AIPINTAR #BelajarAI #Produktivitas"
+        "scenes": [
+            [
+                "KENALI MASALAH",
+                "Topik hari ini: buat cv lebih terstruktur dengan ai."
+            ],
+            [
+                "TENTUKAN LANGKAH",
+                "Susun cara menggunakan AI secara terarah."
+            ],
+            [
+                "GUNAKAN DENGAN BIJAK",
+                "Berikan konteks yang aman dan relevan."
+            ],
+            [
+                "PERIKSA HASIL",
+                "Validasi informasi sebelum digunakan."
+            ],
+            [
+                "TERAPKAN DENGAN AMAN",
+                "Gunakan hasil setelah ditinjau."
+            ]
+        ],
+        "voice": "Berikan pengalaman dan keterampilan yang benar-benar kamu miliki. Minta AI menyusun CV sesuai lowongan, lalu periksa tanggal dan jangan mengarang pencapaian.",
+        "caption": "BUAT CV LEBIH TERSTRUKTUR DENGAN AI. Pelajari cara memanfaatkan AI secara praktis, aman, dan bijak. #AIPINTAR #BelajarAI #TipsAI"
     },
     {
-        "title": "BELAJAR AI DARI DASAR",
-        "queries": ["student learning computer", "person studying laptop", "technology education computer", "typing laptop close up", "person watching computer screen"],
-        "scenes": [
-            ("MULAI BELAJAR AI", "Tidak harus menjadi ahli teknologi."),
-            ("TULIS PERTANYAAN", "Mulai dengan pertanyaan sederhana."),
-            ("BERIKAN KONTEKS", "Jelaskan tujuan yang kamu inginkan."),
-            ("PERIKSA JAWABAN", "Cek kembali informasi dari AI."),
-            ("BELAJAR SETIAP HARI", "Sedikit demi sedikit menjadi lebih mahir.")
+        "title": "BELAJAR BAHASA DENGAN LATIHAN AI",
+        "queries": [
+            "person belajar bahasa latihan ai",
+            "belajar bahasa latihan ai laptop",
+            "technology belajar bahasa latihan ai",
+            "belajar bahasa latihan ai office",
+            "digital belajar bahasa latihan ai"
         ],
-        "voice": "Belajar kecerdasan buatan tidak harus dimulai dengan istilah teknis yang sulit. Kamu bisa mulai dari hal sederhana, seperti bertanya cara membuat jadwal, merangkum tulisan, atau mencari ide. Jelaskan tujuanmu dengan kalimat yang jelas, lalu berikan sedikit konteks agar AI memahami kebutuhanmu. Jika jawabannya belum sesuai, tambahkan informasi atau perbaiki pertanyaanmu. Jangan lupa memeriksa fakta, karena AI juga bisa keliru. Cobalah satu fitur baru setiap hari dan pelajari manfaatnya untuk kegiatan sehari-hari. Ikuti AI PINTAR, kita belajar AI sedikit demi sedikit.",
-        "caption": "Belajar AI tidak harus rumit. Mulai dari pertanyaan sederhana, berikan konteks, lalu periksa jawabannya. #AIPINTAR #BelajarAI"
+        "scenes": [
+            [
+                "KENALI MASALAH",
+                "Topik hari ini: belajar bahasa dengan latihan ai."
+            ],
+            [
+                "TENTUKAN LANGKAH",
+                "Susun cara menggunakan AI secara terarah."
+            ],
+            [
+                "GUNAKAN DENGAN BIJAK",
+                "Berikan konteks yang aman dan relevan."
+            ],
+            [
+                "PERIKSA HASIL",
+                "Validasi informasi sebelum digunakan."
+            ],
+            [
+                "TERAPKAN DENGAN AMAN",
+                "Gunakan hasil setelah ditinjau."
+            ]
+        ],
+        "voice": "Minta AI menjadi teman latihan percakapan, memberi contoh kalimat, dan mengoreksi tata bahasa. Pelajari koreksinya dan berlatih secara rutin.",
+        "caption": "BELAJAR BAHASA DENGAN LATIHAN AI. Pelajari cara memanfaatkan AI secara praktis, aman, dan bijak. #AIPINTAR #BelajarAI #TipsAI"
     },
     {
-        "title": "CARA MEMBUAT PROMPT AI YANG BAGUS",
-        "queries": ["person typing laptop", "artificial intelligence computer screen", "computer programming code", "person working at desk computer", "technology digital interface"],
-        "scenes": [
-            ("MULAI DENGAN TUJUAN", "Jelaskan apa yang ingin kamu buat."),
-            ("BERIKAN KONTEKS", "Ceritakan kebutuhan dan situasimu."),
-            ("TENTUKAN FORMAT", "Minta AI menjawab dalam format tertentu."),
-            ("BERIKAN CONTOH", "Contoh membantu AI memahami keinginanmu."),
-            ("PERIKSA HASIL", "Periksa dan perbaiki jawaban AI.")
+        "title": "AI MEMBANTU RUMUS EXCEL",
+        "queries": [
+            "person membantu rumus excel",
+            "membantu rumus excel laptop",
+            "technology membantu rumus excel",
+            "membantu rumus excel office",
+            "digital membantu rumus excel"
         ],
-        "voice": "Ingin mendapatkan jawaban AI yang lebih sesuai? Buat prompt atau instruksi yang jelas. Pertama, jelaskan tujuan yang ingin dicapai. Kedua, berikan konteks, misalnya siapa pembacanya dan untuk kebutuhan apa. Ketiga, tentukan bentuk jawaban, seperti daftar, tabel, atau langkah-langkah. Kamu juga bisa memberi contoh gaya bahasa yang diinginkan. Jika hasil pertama belum tepat, jangan langsung menyerah. Beri koreksi yang spesifik dan minta AI memperbaikinya. Terakhir, periksa kembali informasi penting sebelum digunakan. Semakin jelas instruksimu, semakin mudah AI memahami kebutuhanmu. Ikuti AI PINTAR untuk tips berikutnya.",
-        "caption": "Rahasia prompt yang baik: tujuan jelas, konteks cukup, format tepat, dan periksa hasilnya. #AIPINTAR #PromptAI #TipsAI"
+        "scenes": [
+            [
+                "KENALI MASALAH",
+                "Topik hari ini: ai membantu rumus excel."
+            ],
+            [
+                "TENTUKAN LANGKAH",
+                "Susun cara menggunakan AI secara terarah."
+            ],
+            [
+                "GUNAKAN DENGAN BIJAK",
+                "Berikan konteks yang aman dan relevan."
+            ],
+            [
+                "PERIKSA HASIL",
+                "Validasi informasi sebelum digunakan."
+            ],
+            [
+                "TERAPKAN DENGAN AMAN",
+                "Gunakan hasil setelah ditinjau."
+            ]
+        ],
+        "voice": "Jelaskan kolom dan hasil yang diinginkan, lalu minta rumus beserta penjelasannya. Uji pada data contoh dan jangan unggah data rahasia.",
+        "caption": "AI MEMBANTU RUMUS EXCEL. Pelajari cara memanfaatkan AI secara praktis, aman, dan bijak. #AIPINTAR #BelajarAI #TipsAI"
     },
     {
-        "title": "KENALI PENIPUAN DENGAN AI",
-        "queries": ["cyber security warning computer", "person using smartphone phone call", "online scam cybersecurity", "digital security lock computer", "person checking smartphone"],
-        "scenes": [
-            ("WASPADA PENIPUAN DIGITAL", "Jangan mudah percaya pesan mencurigakan."),
-            ("SUARA BISA DITIRU", "Teknologi AI dapat meniru suara."),
-            ("PERIKSA IDENTITAS", "Hubungi orang tersebut melalui nomor lain."),
-            ("JANGAN KIRIM UANG", "Pastikan kebenaran sebelum bertransaksi."),
-            ("SELALU WASPADA", "Lindungi diri dan keluarga.")
+        "title": "MENULIS EMAIL KERJA PROFESIONAL",
+        "queries": [
+            "person menulis email kerja profesional",
+            "menulis email kerja profesional laptop",
+            "technology menulis email kerja profesional",
+            "menulis email kerja profesional office",
+            "digital menulis email kerja profesional"
         ],
-        "voice": "Teknologi AI bisa digunakan untuk membuat suara tiruan dan membantu penipu menyamar sebagai orang lain. Karena itu, jangan langsung percaya pada telepon atau pesan yang terdengar mendesak, meskipun suaranya mirip keluarga atau teman. Jika ada permintaan uang, kode OTP, atau informasi rahasia, berhenti sejenak. Hubungi orang tersebut melalui nomor yang sudah kamu kenal, bukan nomor yang menghubungimu. Buat kata sandi keluarga untuk keadaan darurat dan selalu periksa kebenaran cerita. Jangan terburu-buru mengambil keputusan. Bagikan informasi ini agar orang terdekat juga waspada. Ikuti AI PINTAR untuk belajar keamanan digital.",
-        "caption": "Waspada penipuan digital. Suara bisa ditiru dengan AI. Selalu verifikasi sebelum mengirim uang. #AIPINTAR #KeamananDigital #LiterasiDigital"
+        "scenes": [
+            [
+                "KENALI MASALAH",
+                "Topik hari ini: menulis email kerja profesional."
+            ],
+            [
+                "TENTUKAN LANGKAH",
+                "Susun cara menggunakan AI secara terarah."
+            ],
+            [
+                "GUNAKAN DENGAN BIJAK",
+                "Berikan konteks yang aman dan relevan."
+            ],
+            [
+                "PERIKSA HASIL",
+                "Validasi informasi sebelum digunakan."
+            ],
+            [
+                "TERAPKAN DENGAN AMAN",
+                "Gunakan hasil setelah ditinjau."
+            ]
+        ],
+        "voice": "Jelaskan penerima, tujuan, dan nada email. AI bisa membuat draf ringkas, tetapi periksa nama, tanggal, lampiran, dan isi sebelum mengirim.",
+        "caption": "MENULIS EMAIL KERJA PROFESIONAL. Pelajari cara memanfaatkan AI secara praktis, aman, dan bijak. #AIPINTAR #BelajarAI #TipsAI"
     },
     {
-        "title": "AI BISA MEMBUAT KESALAHAN",
-        "queries": ["artificial intelligence technology computer", "person researching on laptop", "computer data analysis", "person reading computer screen", "technology digital information"],
-        "scenes": [
-            ("AI TIDAK SELALU BENAR", "Jawaban AI bisa mengandung kesalahan."),
-            ("PERIKSA INFORMASI", "Jangan langsung percaya semua jawaban."),
-            ("CARI SUMBER", "Bandingkan dengan sumber tepercaya."),
-            ("GUNAKAN AKAL SEHAT", "Nilai informasi sebelum digunakan."),
-            ("PAKAI AI DENGAN BIJAK", "AI membantu, manusia tetap memutuskan.")
+        "title": "MENYUSUN KALENDER KONTEN DENGAN AI",
+        "queries": [
+            "person menyusun kalender konten ai",
+            "menyusun kalender konten ai laptop",
+            "technology menyusun kalender konten ai",
+            "menyusun kalender konten ai office",
+            "digital menyusun kalender konten ai"
         ],
-        "voice": "Jawaban dari AI tidak selalu benar, meskipun terdengar yakin dan disampaikan dengan bahasa yang rapi. AI bisa salah memahami pertanyaan, menggunakan informasi yang sudah lama, atau membuat detail yang sebenarnya tidak ada. Karena itu, jangan langsung menyalin jawabannya untuk tugas, pekerjaan, atau keputusan penting. Periksa fakta utama melalui sumber yang tepercaya, terutama angka, tanggal, nama, dan aturan. Jika topiknya penting, bandingkan lebih dari satu sumber. Gunakan AI untuk membantu memahami informasi, tetapi tetap gunakan penilaianmu sendiri. Ingat, tanggung jawab atas keputusan akhir ada pada manusia. Ikuti AI PINTAR untuk belajar AI secara bijak.",
-        "caption": "AI bisa keliru. Periksa fakta dan bandingkan jawaban dengan sumber tepercaya sebelum digunakan. #AIPINTAR #TipsAI"
+        "scenes": [
+            [
+                "KENALI MASALAH",
+                "Topik hari ini: menyusun kalender konten dengan ai."
+            ],
+            [
+                "TENTUKAN LANGKAH",
+                "Susun cara menggunakan AI secara terarah."
+            ],
+            [
+                "GUNAKAN DENGAN BIJAK",
+                "Berikan konteks yang aman dan relevan."
+            ],
+            [
+                "PERIKSA HASIL",
+                "Validasi informasi sebelum digunakan."
+            ],
+            [
+                "TERAPKAN DENGAN AMAN",
+                "Gunakan hasil setelah ditinjau."
+            ]
+        ],
+        "voice": "Tentukan tema dan audiens, lalu minta ide dengan sudut berbeda. Pilih topik bermanfaat, jadwalkan produksi, dan evaluasi respons penonton.",
+        "caption": "MENYUSUN KALENDER KONTEN DENGAN AI. Pelajari cara memanfaatkan AI secara praktis, aman, dan bijak. #AIPINTAR #BelajarAI #TipsAI"
+    },
+    {
+        "title": "PAHAMI HAK CIPTA SAAT MEMAKAI AI",
+        "queries": [
+            "person pahami hak cipta saat memakai",
+            "pahami hak cipta saat memakai laptop",
+            "technology pahami hak cipta saat memakai",
+            "pahami hak cipta saat memakai office",
+            "digital pahami hak cipta saat memakai"
+        ],
+        "scenes": [
+            [
+                "KENALI MASALAH",
+                "Topik hari ini: pahami hak cipta saat memakai ai."
+            ],
+            [
+                "TENTUKAN LANGKAH",
+                "Susun cara menggunakan AI secara terarah."
+            ],
+            [
+                "GUNAKAN DENGAN BIJAK",
+                "Berikan konteks yang aman dan relevan."
+            ],
+            [
+                "PERIKSA HASIL",
+                "Validasi informasi sebelum digunakan."
+            ],
+            [
+                "TERAPKAN DENGAN AMAN",
+                "Gunakan hasil setelah ditinjau."
+            ]
+        ],
+        "voice": "Periksa ketentuan platform dan lisensi aset, terutama untuk penggunaan komersial. Simpan sumber musik, gambar, dan footage serta hindari menyalin karya tertentu.",
+        "caption": "PAHAMI HAK CIPTA SAAT MEMAKAI AI. Pelajari cara memanfaatkan AI secara praktis, aman, dan bijak. #AIPINTAR #BelajarAI #TipsAI"
+    },
+    {
+        "title": "KENALI FOTO DAN VIDEO DEEPFAKE",
+        "queries": [
+            "person kenali foto dan video deepfake",
+            "kenali foto dan video deepfake laptop",
+            "technology kenali foto dan video deepfake",
+            "kenali foto dan video deepfake office",
+            "digital kenali foto dan video deepfake"
+        ],
+        "scenes": [
+            [
+                "KENALI MASALAH",
+                "Topik hari ini: kenali foto dan video deepfake."
+            ],
+            [
+                "TENTUKAN LANGKAH",
+                "Susun cara menggunakan AI secara terarah."
+            ],
+            [
+                "GUNAKAN DENGAN BIJAK",
+                "Berikan konteks yang aman dan relevan."
+            ],
+            [
+                "PERIKSA HASIL",
+                "Validasi informasi sebelum digunakan."
+            ],
+            [
+                "TERAPKAN DENGAN AMAN",
+                "Gunakan hasil setelah ditinjau."
+            ]
+        ],
+        "voice": "Periksa sumber awal, tanggal, dan konteks video. Bandingkan dengan sumber tepercaya dan jangan menyebarkan konten yang belum terverifikasi.",
+        "caption": "KENALI FOTO DAN VIDEO DEEPFAKE. Pelajari cara memanfaatkan AI secara praktis, aman, dan bijak. #AIPINTAR #BelajarAI #TipsAI"
+    },
+    {
+        "title": "PROMPT AI DENGAN PERAN YANG JELAS",
+        "queries": [
+            "person prompt peran yang jelas",
+            "prompt peran yang jelas laptop",
+            "technology prompt peran yang jelas",
+            "prompt peran yang jelas office",
+            "digital prompt peran yang jelas"
+        ],
+        "scenes": [
+            [
+                "KENALI MASALAH",
+                "Topik hari ini: prompt ai dengan peran yang jelas."
+            ],
+            [
+                "TENTUKAN LANGKAH",
+                "Susun cara menggunakan AI secara terarah."
+            ],
+            [
+                "GUNAKAN DENGAN BIJAK",
+                "Berikan konteks yang aman dan relevan."
+            ],
+            [
+                "PERIKSA HASIL",
+                "Validasi informasi sebelum digunakan."
+            ],
+            [
+                "TERAPKAN DENGAN AMAN",
+                "Gunakan hasil setelah ditinjau."
+            ]
+        ],
+        "voice": "Jelaskan peran, tujuan, konteks, dan format jawaban. Peran saja tidak menjamin hasil benar, jadi tetap periksa dan perbaiki instruksi.",
+        "caption": "PROMPT AI DENGAN PERAN YANG JELAS. Pelajari cara memanfaatkan AI secara praktis, aman, dan bijak. #AIPINTAR #BelajarAI #TipsAI"
+    },
+    {
+        "title": "ATUR INSTRUKSI KHUSUS CHATBOT",
+        "queries": [
+            "person atur instruksi khusus chatbot",
+            "atur instruksi khusus chatbot laptop",
+            "technology atur instruksi khusus chatbot",
+            "atur instruksi khusus chatbot office",
+            "digital atur instruksi khusus chatbot"
+        ],
+        "scenes": [
+            [
+                "KENALI MASALAH",
+                "Topik hari ini: atur instruksi khusus chatbot."
+            ],
+            [
+                "TENTUKAN LANGKAH",
+                "Susun cara menggunakan AI secara terarah."
+            ],
+            [
+                "GUNAKAN DENGAN BIJAK",
+                "Berikan konteks yang aman dan relevan."
+            ],
+            [
+                "PERIKSA HASIL",
+                "Validasi informasi sebelum digunakan."
+            ],
+            [
+                "TERAPKAN DENGAN AMAN",
+                "Gunakan hasil setelah ditinjau."
+            ]
+        ],
+        "voice": "Atur preferensi bahasa dan format yang berguna untuk banyak tugas. Hindari menyimpan informasi rahasia dan tinjau instruksi secara berkala.",
+        "caption": "ATUR INSTRUKSI KHUSUS CHATBOT. Pelajari cara memanfaatkan AI secara praktis, aman, dan bijak. #AIPINTAR #BelajarAI #TipsAI"
+    },
+    {
+        "title": "RISET DENGAN AI DAN SUMBER TEpercaya",
+        "queries": [
+            "person riset dan sumber tepercaya",
+            "riset dan sumber tepercaya laptop",
+            "technology riset dan sumber tepercaya",
+            "riset dan sumber tepercaya office",
+            "digital riset dan sumber tepercaya"
+        ],
+        "scenes": [
+            [
+                "KENALI MASALAH",
+                "Topik hari ini: riset dengan ai dan sumber tepercaya."
+            ],
+            [
+                "TENTUKAN LANGKAH",
+                "Susun cara menggunakan AI secara terarah."
+            ],
+            [
+                "GUNAKAN DENGAN BIJAK",
+                "Berikan konteks yang aman dan relevan."
+            ],
+            [
+                "PERIKSA HASIL",
+                "Validasi informasi sebelum digunakan."
+            ],
+            [
+                "TERAPKAN DENGAN AMAN",
+                "Gunakan hasil setelah ditinjau."
+            ]
+        ],
+        "voice": "Gunakan AI untuk merumuskan pertanyaan dan kata kunci. Buka sumber asli, periksa tanggal, dan pastikan bukti mendukung kesimpulan.",
+        "caption": "RISET DENGAN AI DAN SUMBER TEpercaya. Pelajari cara memanfaatkan AI secara praktis, aman, dan bijak. #AIPINTAR #BelajarAI #TipsAI"
+    },
+    {
+        "title": "LATIHAN WAWANCARA KERJA DENGAN AI",
+        "queries": [
+            "person latihan wawancara kerja ai",
+            "latihan wawancara kerja ai laptop",
+            "technology latihan wawancara kerja ai",
+            "latihan wawancara kerja ai office",
+            "digital latihan wawancara kerja ai"
+        ],
+        "scenes": [
+            [
+                "KENALI MASALAH",
+                "Topik hari ini: latihan wawancara kerja dengan ai."
+            ],
+            [
+                "TENTUKAN LANGKAH",
+                "Susun cara menggunakan AI secara terarah."
+            ],
+            [
+                "GUNAKAN DENGAN BIJAK",
+                "Berikan konteks yang aman dan relevan."
+            ],
+            [
+                "PERIKSA HASIL",
+                "Validasi informasi sebelum digunakan."
+            ],
+            [
+                "TERAPKAN DENGAN AMAN",
+                "Gunakan hasil setelah ditinjau."
+            ]
+        ],
+        "voice": "Minta pertanyaan berdasarkan deskripsi pekerjaan, lalu jawab dengan pengalaman nyata. Gunakan umpan balik AI untuk memperjelas jawaban, bukan mengarang.",
+        "caption": "LATIHAN WAWANCARA KERJA DENGAN AI. Pelajari cara memanfaatkan AI secara praktis, aman, dan bijak. #AIPINTAR #BelajarAI #TipsAI"
+    },
+    {
+        "title": "AI MEMBANTU MENGATUR WAKTU",
+        "queries": [
+            "person membantu mengatur waktu",
+            "membantu mengatur waktu laptop",
+            "technology membantu mengatur waktu",
+            "membantu mengatur waktu office",
+            "digital membantu mengatur waktu"
+        ],
+        "scenes": [
+            [
+                "KENALI MASALAH",
+                "Topik hari ini: ai membantu mengatur waktu."
+            ],
+            [
+                "TENTUKAN LANGKAH",
+                "Susun cara menggunakan AI secara terarah."
+            ],
+            [
+                "GUNAKAN DENGAN BIJAK",
+                "Berikan konteks yang aman dan relevan."
+            ],
+            [
+                "PERIKSA HASIL",
+                "Validasi informasi sebelum digunakan."
+            ],
+            [
+                "TERAPKAN DENGAN AMAN",
+                "Gunakan hasil setelah ditinjau."
+            ]
+        ],
+        "voice": "Masukkan tugas, durasi, dan tenggat. Minta AI mengurutkan prioritas, membagi pekerjaan besar, serta sisakan waktu cadangan.",
+        "caption": "AI MEMBANTU MENGATUR WAKTU. Pelajari cara memanfaatkan AI secara praktis, aman, dan bijak. #AIPINTAR #BelajarAI #TipsAI"
+    },
+    {
+        "title": "CHATBOT UNTUK LAYANAN PELANGGAN",
+        "queries": [
+            "person chatbot untuk layanan pelanggan",
+            "chatbot untuk layanan pelanggan laptop",
+            "technology chatbot untuk layanan pelanggan",
+            "chatbot untuk layanan pelanggan office",
+            "digital chatbot untuk layanan pelanggan"
+        ],
+        "scenes": [
+            [
+                "KENALI MASALAH",
+                "Topik hari ini: chatbot untuk layanan pelanggan."
+            ],
+            [
+                "TENTUKAN LANGKAH",
+                "Susun cara menggunakan AI secara terarah."
+            ],
+            [
+                "GUNAKAN DENGAN BIJAK",
+                "Berikan konteks yang aman dan relevan."
+            ],
+            [
+                "PERIKSA HASIL",
+                "Validasi informasi sebelum digunakan."
+            ],
+            [
+                "TERAPKAN DENGAN AMAN",
+                "Gunakan hasil setelah ditinjau."
+            ]
+        ],
+        "voice": "Siapkan jawaban resmi untuk pertanyaan berulang dan tentukan kapan kasus diteruskan ke staf. Lindungi data pelanggan dan uji sebelum digunakan.",
+        "caption": "CHATBOT UNTUK LAYANAN PELANGGAN. Pelajari cara memanfaatkan AI secara praktis, aman, dan bijak. #AIPINTAR #BelajarAI #TipsAI"
+    },
+    {
+        "title": "AI UNTUK DESKRIPSI PRODUK TOKO ONLINE",
+        "queries": [
+            "person untuk deskripsi produk toko online",
+            "untuk deskripsi produk toko online laptop",
+            "technology untuk deskripsi produk toko online",
+            "untuk deskripsi produk toko online office",
+            "digital untuk deskripsi produk toko online"
+        ],
+        "scenes": [
+            [
+                "KENALI MASALAH",
+                "Topik hari ini: ai untuk deskripsi produk toko online."
+            ],
+            [
+                "TENTUKAN LANGKAH",
+                "Susun cara menggunakan AI secara terarah."
+            ],
+            [
+                "GUNAKAN DENGAN BIJAK",
+                "Berikan konteks yang aman dan relevan."
+            ],
+            [
+                "PERIKSA HASIL",
+                "Validasi informasi sebelum digunakan."
+            ],
+            [
+                "TERAPKAN DENGAN AMAN",
+                "Gunakan hasil setelah ditinjau."
+            ]
+        ],
+        "voice": "Berikan detail produk yang benar, lalu minta beberapa pilihan judul dan deskripsi. Periksa klaim agar tidak berlebihan atau menyesatkan.",
+        "caption": "AI UNTUK DESKRIPSI PRODUK TOKO ONLINE. Pelajari cara memanfaatkan AI secara praktis, aman, dan bijak. #AIPINTAR #BelajarAI #TipsAI"
+    },
+    {
+        "title": "BUAT FOTO PRODUK DENGAN BANTUAN AI",
+        "queries": [
+            "person buat foto produk bantuan ai",
+            "buat foto produk bantuan ai laptop",
+            "technology buat foto produk bantuan ai",
+            "buat foto produk bantuan ai office",
+            "digital buat foto produk bantuan ai"
+        ],
+        "scenes": [
+            [
+                "KENALI MASALAH",
+                "Topik hari ini: buat foto produk dengan bantuan ai."
+            ],
+            [
+                "TENTUKAN LANGKAH",
+                "Susun cara menggunakan AI secara terarah."
+            ],
+            [
+                "GUNAKAN DENGAN BIJAK",
+                "Berikan konteks yang aman dan relevan."
+            ],
+            [
+                "PERIKSA HASIL",
+                "Validasi informasi sebelum digunakan."
+            ],
+            [
+                "TERAPKAN DENGAN AMAN",
+                "Gunakan hasil setelah ditinjau."
+            ]
+        ],
+        "voice": "AI dapat merapikan latar dan pencahayaan, tetapi jangan mengubah bentuk, warna, ukuran, atau fitur produk sehingga berbeda dari barang asli.",
+        "caption": "BUAT FOTO PRODUK DENGAN BANTUAN AI. Pelajari cara memanfaatkan AI secara praktis, aman, dan bijak. #AIPINTAR #BelajarAI #TipsAI"
+    },
+    {
+        "title": "ANALISIS DATA SEDERHANA DENGAN AI",
+        "queries": [
+            "person analisis data sederhana ai",
+            "analisis data sederhana ai laptop",
+            "technology analisis data sederhana ai",
+            "analisis data sederhana ai office",
+            "digital analisis data sederhana ai"
+        ],
+        "scenes": [
+            [
+                "KENALI MASALAH",
+                "Topik hari ini: analisis data sederhana dengan ai."
+            ],
+            [
+                "TENTUKAN LANGKAH",
+                "Susun cara menggunakan AI secara terarah."
+            ],
+            [
+                "GUNAKAN DENGAN BIJAK",
+                "Berikan konteks yang aman dan relevan."
+            ],
+            [
+                "PERIKSA HASIL",
+                "Validasi informasi sebelum digunakan."
+            ],
+            [
+                "TERAPKAN DENGAN AMAN",
+                "Gunakan hasil setelah ditinjau."
+            ]
+        ],
+        "voice": "Bersihkan data dan hapus identitas sebelum dibagikan. Jelaskan pertanyaan analisis, lalu verifikasi perhitungan dan kesimpulan AI.",
+        "caption": "ANALISIS DATA SEDERHANA DENGAN AI. Pelajari cara memanfaatkan AI secara praktis, aman, dan bijak. #AIPINTAR #BelajarAI #TipsAI"
+    },
+    {
+        "title": "MENYUSUN PRESENTASI DARI IDE",
+        "queries": [
+            "person menyusun presentasi dari ide",
+            "menyusun presentasi dari ide laptop",
+            "technology menyusun presentasi dari ide",
+            "menyusun presentasi dari ide office",
+            "digital menyusun presentasi dari ide"
+        ],
+        "scenes": [
+            [
+                "KENALI MASALAH",
+                "Topik hari ini: menyusun presentasi dari ide."
+            ],
+            [
+                "TENTUKAN LANGKAH",
+                "Susun cara menggunakan AI secara terarah."
+            ],
+            [
+                "GUNAKAN DENGAN BIJAK",
+                "Berikan konteks yang aman dan relevan."
+            ],
+            [
+                "PERIKSA HASIL",
+                "Validasi informasi sebelum digunakan."
+            ],
+            [
+                "TERAPKAN DENGAN AMAN",
+                "Gunakan hasil setelah ditinjau."
+            ]
+        ],
+        "voice": "Jelaskan audiens, durasi, dan pesan utama. Minta alur presentasi, batasi satu gagasan per slide, lalu periksa angka dan sumber.",
+        "caption": "MENYUSUN PRESENTASI DARI IDE. Pelajari cara memanfaatkan AI secara praktis, aman, dan bijak. #AIPINTAR #BelajarAI #TipsAI"
+    },
+    {
+        "title": "TERJEMAHAN AI PERLU DITINJAU",
+        "queries": [
+            "person terjemahan perlu ditinjau",
+            "terjemahan perlu ditinjau laptop",
+            "technology terjemahan perlu ditinjau",
+            "terjemahan perlu ditinjau office",
+            "digital terjemahan perlu ditinjau"
+        ],
+        "scenes": [
+            [
+                "KENALI MASALAH",
+                "Topik hari ini: terjemahan ai perlu ditinjau."
+            ],
+            [
+                "TENTUKAN LANGKAH",
+                "Susun cara menggunakan AI secara terarah."
+            ],
+            [
+                "GUNAKAN DENGAN BIJAK",
+                "Berikan konteks yang aman dan relevan."
+            ],
+            [
+                "PERIKSA HASIL",
+                "Validasi informasi sebelum digunakan."
+            ],
+            [
+                "TERAPKAN DENGAN AMAN",
+                "Gunakan hasil setelah ditinjau."
+            ]
+        ],
+        "voice": "Tentukan pembaca dan gaya bahasa. Periksa nama, angka, serta istilah khusus; dokumen penting perlu ditinjau orang kompeten.",
+        "caption": "TERJEMAHAN AI PERLU DITINJAU. Pelajari cara memanfaatkan AI secara praktis, aman, dan bijak. #AIPINTAR #BelajarAI #TipsAI"
+    },
+    {
+        "title": "AI MEMBANTU MEMAHAMI KODE",
+        "queries": [
+            "person membantu memahami kode",
+            "membantu memahami kode laptop",
+            "technology membantu memahami kode",
+            "membantu memahami kode office",
+            "digital membantu memahami kode"
+        ],
+        "scenes": [
+            [
+                "KENALI MASALAH",
+                "Topik hari ini: ai membantu memahami kode."
+            ],
+            [
+                "TENTUKAN LANGKAH",
+                "Susun cara menggunakan AI secara terarah."
+            ],
+            [
+                "GUNAKAN DENGAN BIJAK",
+                "Berikan konteks yang aman dan relevan."
+            ],
+            [
+                "PERIKSA HASIL",
+                "Validasi informasi sebelum digunakan."
+            ],
+            [
+                "TERAPKAN DENGAN AMAN",
+                "Gunakan hasil setelah ditinjau."
+            ]
+        ],
+        "voice": "Berikan potongan kode dan pesan error yang relevan, tanpa token rahasia. Minta penjelasan, uji di lingkungan aman, dan jalankan tes.",
+        "caption": "AI MEMBANTU MEMAHAMI KODE. Pelajari cara memanfaatkan AI secara praktis, aman, dan bijak. #AIPINTAR #BelajarAI #TipsAI"
+    },
+    {
+        "title": "OTOMATISASI TUGAS BERULANG",
+        "queries": [
+            "person otomatisasi tugas berulang",
+            "otomatisasi tugas berulang laptop",
+            "technology otomatisasi tugas berulang",
+            "otomatisasi tugas berulang office",
+            "digital otomatisasi tugas berulang"
+        ],
+        "scenes": [
+            [
+                "KENALI MASALAH",
+                "Topik hari ini: otomatisasi tugas berulang."
+            ],
+            [
+                "TENTUKAN LANGKAH",
+                "Susun cara menggunakan AI secara terarah."
+            ],
+            [
+                "GUNAKAN DENGAN BIJAK",
+                "Berikan konteks yang aman dan relevan."
+            ],
+            [
+                "PERIKSA HASIL",
+                "Validasi informasi sebelum digunakan."
+            ],
+            [
+                "TERAPKAN DENGAN AMAN",
+                "Gunakan hasil setelah ditinjau."
+            ]
+        ],
+        "voice": "Petakan input, proses, dan hasil. Mulai dari tugas berisiko rendah, tambahkan validasi, dan pantau kegagalan.",
+        "caption": "OTOMATISASI TUGAS BERULANG. Pelajari cara memanfaatkan AI secara praktis, aman, dan bijak. #AIPINTAR #BelajarAI #TipsAI"
+    },
+    {
+        "title": "BANGUN FAQ DARI PERTANYAAN PELANGGAN",
+        "queries": [
+            "person bangun faq dari pertanyaan pelanggan",
+            "bangun faq dari pertanyaan pelanggan laptop",
+            "technology bangun faq dari pertanyaan pelanggan",
+            "bangun faq dari pertanyaan pelanggan office",
+            "digital bangun faq dari pertanyaan pelanggan"
+        ],
+        "scenes": [
+            [
+                "KENALI MASALAH",
+                "Topik hari ini: bangun faq dari pertanyaan pelanggan."
+            ],
+            [
+                "TENTUKAN LANGKAH",
+                "Susun cara menggunakan AI secara terarah."
+            ],
+            [
+                "GUNAKAN DENGAN BIJAK",
+                "Berikan konteks yang aman dan relevan."
+            ],
+            [
+                "PERIKSA HASIL",
+                "Validasi informasi sebelum digunakan."
+            ],
+            [
+                "TERAPKAN DENGAN AMAN",
+                "Gunakan hasil setelah ditinjau."
+            ]
+        ],
+        "voice": "Kelompokkan pertanyaan umum dan buat jawaban ringkas. Pastikan jawaban sesuai kebijakan terbaru dan perbarui saat layanan berubah.",
+        "caption": "BANGUN FAQ DARI PERTANYAAN PELANGGAN. Pelajari cara memanfaatkan AI secara praktis, aman, dan bijak. #AIPINTAR #BelajarAI #TipsAI"
+    },
+    {
+        "title": "GUNAKAN AI SUARA DENGAN ETIS",
+        "queries": [
+            "person gunakan suara etis",
+            "gunakan suara etis laptop",
+            "technology gunakan suara etis",
+            "gunakan suara etis office",
+            "digital gunakan suara etis"
+        ],
+        "scenes": [
+            [
+                "KENALI MASALAH",
+                "Topik hari ini: gunakan ai suara dengan etis."
+            ],
+            [
+                "TENTUKAN LANGKAH",
+                "Susun cara menggunakan AI secara terarah."
+            ],
+            [
+                "GUNAKAN DENGAN BIJAK",
+                "Berikan konteks yang aman dan relevan."
+            ],
+            [
+                "PERIKSA HASIL",
+                "Validasi informasi sebelum digunakan."
+            ],
+            [
+                "TERAPKAN DENGAN AMAN",
+                "Gunakan hasil setelah ditinjau."
+            ]
+        ],
+        "voice": "Gunakan suara secara sah dan jangan meniru suara seseorang tanpa izin. Periksa pengucapan dan jelaskan jika suara sintetis berpotensi disalahpahami.",
+        "caption": "GUNAKAN AI SUARA DENGAN ETIS. Pelajari cara memanfaatkan AI secara praktis, aman, dan bijak. #AIPINTAR #BelajarAI #TipsAI"
+    },
+    {
+        "title": "CARI INFORMASI LEBIH CERDAS",
+        "queries": [
+            "person cari informasi lebih cerdas",
+            "cari informasi lebih cerdas laptop",
+            "technology cari informasi lebih cerdas",
+            "cari informasi lebih cerdas office",
+            "digital cari informasi lebih cerdas"
+        ],
+        "scenes": [
+            [
+                "KENALI MASALAH",
+                "Topik hari ini: cari informasi lebih cerdas."
+            ],
+            [
+                "TENTUKAN LANGKAH",
+                "Susun cara menggunakan AI secara terarah."
+            ],
+            [
+                "GUNAKAN DENGAN BIJAK",
+                "Berikan konteks yang aman dan relevan."
+            ],
+            [
+                "PERIKSA HASIL",
+                "Validasi informasi sebelum digunakan."
+            ],
+            [
+                "TERAPKAN DENGAN AMAN",
+                "Gunakan hasil setelah ditinjau."
+            ]
+        ],
+        "voice": "Gunakan kata kunci spesifik, buka sumber asli, dan periksa tanggal. Simpan sumber tepercaya terutama untuk informasi yang cepat berubah.",
+        "caption": "CARI INFORMASI LEBIH CERDAS. Pelajari cara memanfaatkan AI secara praktis, aman, dan bijak. #AIPINTAR #BelajarAI #TipsAI"
+    },
+    {
+        "title": "BUAT RENCANA BELAJAR PERSONAL",
+        "queries": [
+            "person buat rencana belajar personal",
+            "buat rencana belajar personal laptop",
+            "technology buat rencana belajar personal",
+            "buat rencana belajar personal office",
+            "digital buat rencana belajar personal"
+        ],
+        "scenes": [
+            [
+                "KENALI MASALAH",
+                "Topik hari ini: buat rencana belajar personal."
+            ],
+            [
+                "TENTUKAN LANGKAH",
+                "Susun cara menggunakan AI secara terarah."
+            ],
+            [
+                "GUNAKAN DENGAN BIJAK",
+                "Berikan konteks yang aman dan relevan."
+            ],
+            [
+                "PERIKSA HASIL",
+                "Validasi informasi sebelum digunakan."
+            ],
+            [
+                "TERAPKAN DENGAN AMAN",
+                "Gunakan hasil setelah ditinjau."
+            ]
+        ],
+        "voice": "Tentukan target dan waktu yang tersedia. Minta AI menyusun sesi singkat, latihan, dan kuis, lalu sesuaikan berdasarkan hasil.",
+        "caption": "BUAT RENCANA BELAJAR PERSONAL. Pelajari cara memanfaatkan AI secara praktis, aman, dan bijak. #AIPINTAR #BelajarAI #TipsAI"
+    },
+    {
+        "title": "PAHAMI ANALITIK MEDIA SOSIAL",
+        "queries": [
+            "person pahami analitik media sosial",
+            "pahami analitik media sosial laptop",
+            "technology pahami analitik media sosial",
+            "pahami analitik media sosial office",
+            "digital pahami analitik media sosial"
+        ],
+        "scenes": [
+            [
+                "KENALI MASALAH",
+                "Topik hari ini: pahami analitik media sosial."
+            ],
+            [
+                "TENTUKAN LANGKAH",
+                "Susun cara menggunakan AI secara terarah."
+            ],
+            [
+                "GUNAKAN DENGAN BIJAK",
+                "Berikan konteks yang aman dan relevan."
+            ],
+            [
+                "PERIKSA HASIL",
+                "Validasi informasi sebelum digunakan."
+            ],
+            [
+                "TERAPKAN DENGAN AMAN",
+                "Gunakan hasil setelah ditinjau."
+            ]
+        ],
+        "voice": "Pilih metrik sesuai tujuan dan bandingkan video sejenis. Perhatikan retensi, uji perbaikan satu per satu, dan gunakan data sebagai petunjuk.",
+        "caption": "PAHAMI ANALITIK MEDIA SOSIAL. Pelajari cara memanfaatkan AI secara praktis, aman, dan bijak. #AIPINTAR #BelajarAI #TipsAI"
+    },
+    {
+        "title": "PENTINGNYA QC DALAM PRODUKSI AI",
+        "queries": [
+            "person pentingnya qc dalam produksi ai",
+            "pentingnya qc dalam produksi ai laptop",
+            "technology pentingnya qc dalam produksi ai",
+            "pentingnya qc dalam produksi ai office",
+            "digital pentingnya qc dalam produksi ai"
+        ],
+        "scenes": [
+            [
+                "KENALI MASALAH",
+                "Topik hari ini: pentingnya qc dalam produksi ai."
+            ],
+            [
+                "TENTUKAN LANGKAH",
+                "Susun cara menggunakan AI secara terarah."
+            ],
+            [
+                "GUNAKAN DENGAN BIJAK",
+                "Berikan konteks yang aman dan relevan."
+            ],
+            [
+                "PERIKSA HASIL",
+                "Validasi informasi sebelum digunakan."
+            ],
+            [
+                "TERAPKAN DENGAN AMAN",
+                "Gunakan hasil setelah ditinjau."
+            ]
+        ],
+        "voice": "Periksa gambar, audio, subtitle, dan alur cerita. Video yang rusak atau tidak sesuai narasi harus diperbaiki sebelum publikasi.",
+        "caption": "PENTINGNYA QC DALAM PRODUKSI AI. Pelajari cara memanfaatkan AI secara praktis, aman, dan bijak. #AIPINTAR #BelajarAI #TipsAI"
+    },
+    {
+        "title": "LINDUNGI AKUN DENGAN AUTENTIKASI GANDA",
+        "queries": [
+            "person lindungi akun autentikasi ganda",
+            "lindungi akun autentikasi ganda laptop",
+            "technology lindungi akun autentikasi ganda",
+            "lindungi akun autentikasi ganda office",
+            "digital lindungi akun autentikasi ganda"
+        ],
+        "scenes": [
+            [
+                "KENALI MASALAH",
+                "Topik hari ini: lindungi akun dengan autentikasi ganda."
+            ],
+            [
+                "TENTUKAN LANGKAH",
+                "Susun cara menggunakan AI secara terarah."
+            ],
+            [
+                "GUNAKAN DENGAN BIJAK",
+                "Berikan konteks yang aman dan relevan."
+            ],
+            [
+                "PERIKSA HASIL",
+                "Validasi informasi sebelum digunakan."
+            ],
+            [
+                "TERAPKAN DENGAN AMAN",
+                "Gunakan hasil setelah ditinjau."
+            ]
+        ],
+        "voice": "Aktifkan verifikasi dua faktor, simpan kode pemulihan dengan aman, jangan berikan OTP, dan periksa aktivitas login.",
+        "caption": "LINDUNGI AKUN DENGAN AUTENTIKASI GANDA. Pelajari cara memanfaatkan AI secara praktis, aman, dan bijak. #AIPINTAR #BelajarAI #TipsAI"
+    },
+    {
+        "title": "PAHAMI JEJAK DIGITAL",
+        "queries": [
+            "person pahami jejak digital",
+            "pahami jejak digital laptop",
+            "technology pahami jejak digital",
+            "pahami jejak digital office",
+            "digital pahami jejak digital"
+        ],
+        "scenes": [
+            [
+                "KENALI MASALAH",
+                "Topik hari ini: pahami jejak digital."
+            ],
+            [
+                "TENTUKAN LANGKAH",
+                "Susun cara menggunakan AI secara terarah."
+            ],
+            [
+                "GUNAKAN DENGAN BIJAK",
+                "Berikan konteks yang aman dan relevan."
+            ],
+            [
+                "PERIKSA HASIL",
+                "Validasi informasi sebelum digunakan."
+            ],
+            [
+                "TERAPKAN DENGAN AMAN",
+                "Gunakan hasil setelah ditinjau."
+            ]
+        ],
+        "voice": "Pikirkan sebelum mengunggah, periksa pengaturan privasi, dan hapus detail sensitif. Tinjau akun lama yang masih terbuka untuk publik.",
+        "caption": "PAHAMI JEJAK DIGITAL. Pelajari cara memanfaatkan AI secara praktis, aman, dan bijak. #AIPINTAR #BelajarAI #TipsAI"
+    },
+    {
+        "title": "KETERAMPILAN MANUSIA DI ERA AI",
+        "queries": [
+            "person keterampilan manusia di era ai",
+            "keterampilan manusia di era ai laptop",
+            "technology keterampilan manusia di era ai",
+            "keterampilan manusia di era ai office",
+            "digital keterampilan manusia di era ai"
+        ],
+        "scenes": [
+            [
+                "KENALI MASALAH",
+                "Topik hari ini: keterampilan manusia di era ai."
+            ],
+            [
+                "TENTUKAN LANGKAH",
+                "Susun cara menggunakan AI secara terarah."
+            ],
+            [
+                "GUNAKAN DENGAN BIJAK",
+                "Berikan konteks yang aman dan relevan."
+            ],
+            [
+                "PERIKSA HASIL",
+                "Validasi informasi sebelum digunakan."
+            ],
+            [
+                "TERAPKAN DENGAN AMAN",
+                "Gunakan hasil setelah ditinjau."
+            ]
+        ],
+        "voice": "Komunikasi, pemecahan masalah, dan berpikir kritis tetap penting. Pelajari alat relevan, gunakan untuk berlatih, dan terus tingkatkan keahlian dasar.",
+        "caption": "KETERAMPILAN MANUSIA DI ERA AI. Pelajari cara memanfaatkan AI secara praktis, aman, dan bijak. #AIPINTAR #BelajarAI #TipsAI"
     }
 ]
 
