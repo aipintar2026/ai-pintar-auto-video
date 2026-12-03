@@ -21,11 +21,11 @@ TOPICS = [
     {
         "title": "AI UNTUK MERANGKUM RAPAT",
         "queries": [
-            "person untuk merangkum rapat",
-            "untuk merangkum rapat laptop",
-            "technology untuk merangkum rapat",
-            "untuk merangkum rapat office",
-            "digital untuk merangkum rapat"
+            "business meeting",
+            "meeting notes",
+            "office team discussion",
+            "meeting minutes",
+            "task management"
         ],
         "scenes": [
             [
@@ -55,11 +55,11 @@ TOPICS = [
     {
         "title": "BUAT CV LEBIH TERSTRUKTUR DENGAN AI",
         "queries": [
-            "person buat cv lebih terstruktur ai",
-            "buat cv lebih terstruktur ai laptop",
-            "technology buat cv lebih terstruktur ai",
-            "buat cv lebih terstruktur ai office",
-            "digital buat cv lebih terstruktur ai"
+            "resume writing",
+            "job application",
+            "professional CV",
+            "career planning",
+            "person reviewing resume"
         ],
         "scenes": [
             [
@@ -89,11 +89,11 @@ TOPICS = [
     {
         "title": "BELAJAR BAHASA DENGAN LATIHAN AI",
         "queries": [
-            "person belajar bahasa latihan ai",
-            "belajar bahasa latihan ai laptop",
-            "technology belajar bahasa latihan ai",
-            "belajar bahasa latihan ai office",
-            "digital belajar bahasa latihan ai"
+            "language learning",
+            "student studying",
+            "language flashcards",
+            "online conversation",
+            "headphones student"
         ],
         "scenes": [
             [
@@ -123,11 +123,11 @@ TOPICS = [
     {
         "title": "AI MEMBANTU RUMUS EXCEL",
         "queries": [
-            "person membantu rumus excel",
-            "membantu rumus excel laptop",
-            "technology membantu rumus excel",
-            "membantu rumus excel office",
-            "digital membantu rumus excel"
+            "spreadsheet",
+            "Excel formulas",
+            "data table",
+            "office analytics",
+            "computer calculation"
         ],
         "scenes": [
             [
@@ -157,11 +157,11 @@ TOPICS = [
     {
         "title": "MENULIS EMAIL KERJA PROFESIONAL",
         "queries": [
-            "person menulis email kerja profesional",
-            "menulis email kerja profesional laptop",
-            "technology menulis email kerja profesional",
-            "menulis email kerja profesional office",
-            "digital menulis email kerja profesional"
+            "professional email",
+            "office communication",
+            "typing email",
+            "business message",
+            "email review"
         ],
         "scenes": [
             [
@@ -191,11 +191,11 @@ TOPICS = [
     {
         "title": "MENYUSUN KALENDER KONTEN DENGAN AI",
         "queries": [
-            "person menyusun kalender konten ai",
-            "menyusun kalender konten ai laptop",
-            "technology menyusun kalender konten ai",
-            "menyusun kalender konten ai office",
-            "digital menyusun kalender konten ai"
+            "content creator planning",
+            "social media calendar",
+            "video production",
+            "marketing schedule",
+            "creator laptop"
         ],
         "scenes": [
             [
@@ -225,11 +225,11 @@ TOPICS = [
     {
         "title": "PAHAMI HAK CIPTA SAAT MEMAKAI AI",
         "queries": [
-            "person pahami hak cipta saat memakai",
-            "pahami hak cipta saat memakai laptop",
-            "technology pahami hak cipta saat memakai",
-            "pahami hak cipta saat memakai office",
-            "digital pahami hak cipta saat memakai"
+            "digital art",
+            "creative studio",
+            "copyright documents",
+            "graphic design",
+            "licensed media"
         ],
         "scenes": [
             [
@@ -259,11 +259,11 @@ TOPICS = [
     {
         "title": "KENALI FOTO DAN VIDEO DEEPFAKE",
         "queries": [
-            "person kenali foto dan video deepfake",
-            "kenali foto dan video deepfake laptop",
-            "technology kenali foto dan video deepfake",
-            "kenali foto dan video deepfake office",
-            "digital kenali foto dan video deepfake"
+            "deepfake technology",
+            "video verification",
+            "digital media",
+            "fact checking",
+            "cyber investigation"
         ],
         "scenes": [
             [
@@ -293,11 +293,11 @@ TOPICS = [
     {
         "title": "PROMPT AI DENGAN PERAN YANG JELAS",
         "queries": [
-            "person prompt peran yang jelas",
-            "prompt peran yang jelas laptop",
-            "technology prompt peran yang jelas",
-            "prompt peran yang jelas office",
-            "digital prompt peran yang jelas"
+            "typing prompt",
+            "AI chatbot",
+            "digital assistant",
+            "office planning",
+            "computer writing"
         ],
         "scenes": [
             [
@@ -327,11 +327,11 @@ TOPICS = [
     {
         "title": "ATUR INSTRUKSI KHUSUS CHATBOT",
         "queries": [
-            "person atur instruksi khusus chatbot",
-            "atur instruksi khusus chatbot laptop",
-            "technology atur instruksi khusus chatbot",
-            "atur instruksi khusus chatbot office",
-            "digital atur instruksi khusus chatbot"
+            "chatbot settings",
+            "digital assistant settings",
+            "technology interface",
+            "personalization",
+            "user preferences"
         ],
         "scenes": [
             [
@@ -361,11 +361,11 @@ TOPICS = [
     {
         "title": "RISET DENGAN AI DAN SUMBER TEpercaya",
         "queries": [
-            "person riset dan sumber tepercaya",
-            "riset dan sumber tepercaya laptop",
-            "technology riset dan sumber tepercaya",
-            "riset dan sumber tepercaya office",
-            "digital riset dan sumber tepercaya"
+            "research laptop",
+            "library study",
+            "source checking",
+            "online documents",
+            "fact verification"
         ],
         "scenes": [
             [
@@ -395,11 +395,11 @@ TOPICS = [
     {
         "title": "LATIHAN WAWANCARA KERJA DENGAN AI",
         "queries": [
-            "person latihan wawancara kerja ai",
-            "latihan wawancara kerja ai laptop",
-            "technology latihan wawancara kerja ai",
-            "latihan wawancara kerja ai office",
-            "digital latihan wawancara kerja ai"
+            "job interview",
+            "career preparation",
+            "interview meeting",
+            "professional coaching",
+            "candidate office"
         ],
         "scenes": [
             [
@@ -429,11 +429,11 @@ TOPICS = [
     {
         "title": "AI MEMBANTU MENGATUR WAKTU",
         "queries": [
-            "person membantu mengatur waktu",
-            "membantu mengatur waktu laptop",
-            "technology membantu mengatur waktu",
-            "membantu mengatur waktu office",
-            "digital membantu mengatur waktu"
+            "time management",
+            "daily planner",
+            "task list",
+            "calendar schedule",
+            "productivity desk"
         ],
         "scenes": [
             [
@@ -463,11 +463,11 @@ TOPICS = [
     {
         "title": "CHATBOT UNTUK LAYANAN PELANGGAN",
         "queries": [
-            "person chatbot untuk layanan pelanggan",
-            "chatbot untuk layanan pelanggan laptop",
-            "technology chatbot untuk layanan pelanggan",
-            "chatbot untuk layanan pelanggan office",
-            "digital chatbot untuk layanan pelanggan"
+            "customer service",
+            "support chat",
+            "business helpdesk",
+            "customer support team",
+            "small business"
         ],
         "scenes": [
             [
@@ -497,11 +497,11 @@ TOPICS = [
     {
         "title": "AI UNTUK DESKRIPSI PRODUK TOKO ONLINE",
         "queries": [
-            "person untuk deskripsi produk toko online",
-            "untuk deskripsi produk toko online laptop",
-            "technology untuk deskripsi produk toko online",
-            "untuk deskripsi produk toko online office",
-            "digital untuk deskripsi produk toko online"
+            "ecommerce product listing",
+            "product packaging",
+            "online seller",
+            "product description",
+            "inventory shop"
         ],
         "scenes": [
             [
@@ -531,11 +531,11 @@ TOPICS = [
     {
         "title": "BUAT FOTO PRODUK DENGAN BANTUAN AI",
         "queries": [
-            "person buat foto produk bantuan ai",
-            "buat foto produk bantuan ai laptop",
-            "technology buat foto produk bantuan ai",
-            "buat foto produk bantuan ai office",
-            "digital buat foto produk bantuan ai"
+            "product photography",
+            "photo lightbox",
+            "small business product",
+            "product editing",
+            "online store photo"
         ],
         "scenes": [
             [
@@ -565,11 +565,11 @@ TOPICS = [
     {
         "title": "ANALISIS DATA SEDERHANA DENGAN AI",
         "queries": [
-            "person analisis data sederhana ai",
-            "analisis data sederhana ai laptop",
-            "technology analisis data sederhana ai",
-            "analisis data sederhana ai office",
-            "digital analisis data sederhana ai"
+            "data analyst",
+            "business charts",
+            "spreadsheet",
+            "data visualization",
+            "statistics report"
         ],
         "scenes": [
             [
@@ -599,11 +599,11 @@ TOPICS = [
     {
         "title": "MENYUSUN PRESENTASI DARI IDE",
         "queries": [
-            "person menyusun presentasi dari ide",
-            "menyusun presentasi dari ide laptop",
-            "technology menyusun presentasi dari ide",
-            "menyusun presentasi dari ide office",
-            "digital menyusun presentasi dari ide"
+            "business presentation",
+            "presentation slides",
+            "meeting room",
+            "slide planning",
+            "conference presentation"
         ],
         "scenes": [
             [
@@ -633,11 +633,11 @@ TOPICS = [
     {
         "title": "TERJEMAHAN AI PERLU DITINJAU",
         "queries": [
-            "person terjemahan perlu ditinjau",
-            "terjemahan perlu ditinjau laptop",
-            "technology terjemahan perlu ditinjau",
-            "terjemahan perlu ditinjau office",
-            "digital terjemahan perlu ditinjau"
+            "translation documents",
+            "language study",
+            "multilingual text",
+            "international business",
+            "translator laptop"
         ],
         "scenes": [
             [
@@ -667,11 +667,11 @@ TOPICS = [
     {
         "title": "AI MEMBANTU MEMAHAMI KODE",
         "queries": [
-            "person membantu memahami kode",
-            "membantu memahami kode laptop",
-            "technology membantu memahami kode",
-            "membantu memahami kode office",
-            "digital membantu memahami kode"
+            "programmer coding",
+            "software development",
+            "debugging code",
+            "developer workspace",
+            "computer programming"
         ],
         "scenes": [
             [
@@ -701,11 +701,11 @@ TOPICS = [
     {
         "title": "OTOMATISASI TUGAS BERULANG",
         "queries": [
-            "person otomatisasi tugas berulang",
-            "otomatisasi tugas berulang laptop",
-            "technology otomatisasi tugas berulang",
-            "otomatisasi tugas berulang office",
-            "digital otomatisasi tugas berulang"
+            "workflow automation",
+            "business process",
+            "task automation",
+            "digital workflow",
+            "office computer"
         ],
         "scenes": [
             [
@@ -735,11 +735,11 @@ TOPICS = [
     {
         "title": "BANGUN FAQ DARI PERTANYAAN PELANGGAN",
         "queries": [
-            "person bangun faq dari pertanyaan pelanggan",
-            "bangun faq dari pertanyaan pelanggan laptop",
-            "technology bangun faq dari pertanyaan pelanggan",
-            "bangun faq dari pertanyaan pelanggan office",
-            "digital bangun faq dari pertanyaan pelanggan"
+            "FAQ website",
+            "customer questions",
+            "help center",
+            "business support",
+            "online service"
         ],
         "scenes": [
             [
@@ -769,11 +769,11 @@ TOPICS = [
     {
         "title": "GUNAKAN AI SUARA DENGAN ETIS",
         "queries": [
-            "person gunakan suara etis",
-            "gunakan suara etis laptop",
-            "technology gunakan suara etis",
-            "gunakan suara etis office",
-            "digital gunakan suara etis"
+            "voice recording",
+            "microphone studio",
+            "audio waveform",
+            "voice narration",
+            "audio production"
         ],
         "scenes": [
             [
@@ -803,11 +803,11 @@ TOPICS = [
     {
         "title": "CARI INFORMASI LEBIH CERDAS",
         "queries": [
-            "person cari informasi lebih cerdas",
-            "cari informasi lebih cerdas laptop",
-            "technology cari informasi lebih cerdas",
-            "cari informasi lebih cerdas office",
-            "digital cari informasi lebih cerdas"
+            "internet search",
+            "search engine",
+            "online research",
+            "web browsing",
+            "digital information"
         ],
         "scenes": [
             [
@@ -837,11 +837,11 @@ TOPICS = [
     {
         "title": "BUAT RENCANA BELAJAR PERSONAL",
         "queries": [
-            "person buat rencana belajar personal",
-            "buat rencana belajar personal laptop",
-            "technology buat rencana belajar personal",
-            "buat rencana belajar personal office",
-            "digital buat rencana belajar personal"
+            "study schedule",
+            "online learning",
+            "student notebook",
+            "learning desk",
+            "education laptop"
         ],
         "scenes": [
             [
@@ -871,11 +871,11 @@ TOPICS = [
     {
         "title": "PAHAMI ANALITIK MEDIA SOSIAL",
         "queries": [
-            "person pahami analitik media sosial",
-            "pahami analitik media sosial laptop",
-            "technology pahami analitik media sosial",
-            "pahami analitik media sosial office",
-            "digital pahami analitik media sosial"
+            "social media analytics",
+            "content creator statistics",
+            "digital marketing metrics",
+            "video views",
+            "analytics dashboard"
         ],
         "scenes": [
             [
@@ -905,11 +905,11 @@ TOPICS = [
     {
         "title": "PENTINGNYA QC DALAM PRODUKSI AI",
         "queries": [
-            "person pentingnya qc dalam produksi ai",
-            "pentingnya qc dalam produksi ai laptop",
-            "technology pentingnya qc dalam produksi ai",
-            "pentingnya qc dalam produksi ai office",
-            "digital pentingnya qc dalam produksi ai"
+            "video editing",
+            "editor timeline",
+            "media production",
+            "content review",
+            "video studio"
         ],
         "scenes": [
             [
@@ -939,11 +939,11 @@ TOPICS = [
     {
         "title": "LINDUNGI AKUN DENGAN AUTENTIKASI GANDA",
         "queries": [
-            "person lindungi akun autentikasi ganda",
-            "lindungi akun autentikasi ganda laptop",
-            "technology lindungi akun autentikasi ganda",
-            "lindungi akun autentikasi ganda office",
-            "digital lindungi akun autentikasi ganda"
+            "two factor authentication",
+            "account security",
+            "cybersecurity",
+            "mobile security",
+            "password protection"
         ],
         "scenes": [
             [
@@ -973,11 +973,11 @@ TOPICS = [
     {
         "title": "PAHAMI JEJAK DIGITAL",
         "queries": [
-            "person pahami jejak digital",
-            "pahami jejak digital laptop",
-            "technology pahami jejak digital",
-            "pahami jejak digital office",
-            "digital pahami jejak digital"
+            "social media privacy",
+            "digital footprint",
+            "online privacy",
+            "internet profile",
+            "privacy settings"
         ],
         "scenes": [
             [
@@ -1007,11 +1007,11 @@ TOPICS = [
     {
         "title": "KETERAMPILAN MANUSIA DI ERA AI",
         "queries": [
-            "person keterampilan manusia di era ai",
-            "keterampilan manusia di era ai laptop",
-            "technology keterampilan manusia di era ai",
-            "keterampilan manusia di era ai office",
-            "digital keterampilan manusia di era ai"
+            "team collaboration",
+            "digital skills",
+            "professional training",
+            "problem solving",
+            "workplace learning"
         ],
         "scenes": [
             [
