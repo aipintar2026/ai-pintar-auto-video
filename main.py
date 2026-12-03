@@ -359,7 +359,7 @@ TOPICS = [
         "caption": "ATUR INSTRUKSI KHUSUS CHATBOT. Pelajari cara memanfaatkan AI secara praktis, aman, dan bijak. #AIPINTAR #BelajarAI #TipsAI"
     },
     {
-        "title": "RISET DENGAN AI DAN SUMBER TEpercaya",
+        "title": "RISET DENGAN AI DAN SUMBER TEPERCAYA",
         "queries": [
             "research laptop",
             "library study",
@@ -370,7 +370,7 @@ TOPICS = [
         "scenes": [
             [
                 "KENALI MASALAH",
-                "Topik hari ini: riset dengan ai dan sumber tepercaya."
+                "Mulai dari topik: riset dengan ai dan sumber tepercaya."
             ],
             [
                 "TENTUKAN LANGKAH",
@@ -390,7 +390,7 @@ TOPICS = [
             ]
         ],
         "voice": "Gunakan AI untuk merumuskan pertanyaan dan kata kunci. Buka sumber asli, periksa tanggal, dan pastikan bukti mendukung kesimpulan.",
-        "caption": "RISET DENGAN AI DAN SUMBER TEpercaya. Pelajari cara memanfaatkan AI secara praktis, aman, dan bijak. #AIPINTAR #BelajarAI #TipsAI"
+        "caption": "RISET DENGAN AI DAN SUMBER TEPERCAYA. Pelajari cara memanfaatkan AI secara praktis, aman, dan bijak. #AIPINTAR #BelajarAI #TipsAI"
     },
     {
         "title": "LATIHAN WAWANCARA KERJA DENGAN AI",
