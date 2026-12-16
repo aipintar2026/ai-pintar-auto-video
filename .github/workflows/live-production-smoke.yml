@@ -1,0 +1,47 @@
+name: Mesin AI 1.0 Live Production Smoke Test
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "main.py"
+      - "requirements.txt"
+      - ".github/workflows/live-production-smoke.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  live-video-production:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+      - name: Run real video generation (Pixabay + Edge TTS + FFmpeg)
+        env:
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+        run: |
+          test -n "$PIXABAY_API_KEY" || (echo "PIXABAY_API_KEY secret is not configured" && exit 1)
+          python main.py
+          test -s output/ai_pintar_video.mp4
+          test -s output/caption.txt
+      - name: Upload real MP4 test artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: mesin-ai-1-live-smoke-${{ github.run_number }}
+          path: |
+            output/ai_pintar_video.mp4
+            output/caption.txt
+          if-no-files-found: error
+          retention-days: 7
