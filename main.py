@@ -15,6 +15,16 @@ import edge_tts
 # AI PINTAR — edukasi sederhana 30-45 detik dengan footage bergerak dari Pixabay
 W, H, FPS = 1080, 1920, 30
 VOICE = "id-ID-ArdiNeural"
+# Tambahan narasi edukatif agar durasi tidak bergantung pada satu kalimat topik yang terlalu singkat.
+NARRATION_EXTENSION = (
+    "Saat mempraktikkannya, mulai dari contoh sederhana dan tentukan hasil yang ingin diperoleh. "
+    "Jelaskan konteks secukupnya, lalu minta langkah yang bisa diperiksa satu per satu. "
+    "Bandingkan hasil dengan kebutuhan sebenarnya dan sumber yang tepercaya. "
+    "Jika ada bagian yang kurang tepat, perbaiki instruksi dan ulangi pemeriksaan. "
+    "Jangan memasukkan kata sandi, nomor identitas, data pelanggan, atau informasi rahasia. "
+    "Gunakan teknologi ini sebagai alat bantu, sementara keputusan akhir tetap berada pada manusia."
+)
+
 API_URL = "https://pixabay.com/api/videos/"
 
 TOPICS = [
@@ -1260,13 +1270,13 @@ def quality_control_video(video_path):
     print(f"QC UKURAN FILE: {video_path.stat().st_size / (1024 * 1024):.1f} MB")
 
 
-async def create_voice(text, output_file):
+async def create_voice(text, output_file, rate="+0%"):
     """Buat narasi dengan retry jika layanan Edge TTS sementara tidak terjangkau."""
     last_error = None
     for attempt in range(1, 4):
         try:
             await edge_tts.Communicate(
-                text=text, voice=VOICE, rate="+0%", volume="+0%"
+                text=text, voice=VOICE, rate=rate, volume="+0%"
             ).save(str(output_file))
             if Path(output_file).exists() and Path(output_file).stat().st_size > 10_000:
                 print(f"EDGE TTS: narasi berhasil dibuat pada percobaan {attempt}.")
@@ -1304,19 +1314,54 @@ def main():
     # Rotasi topik harian
     topic = TOPICS[date.today().timetuple().tm_yday % len(TOPICS)]
     audio = work_dir / "narration.mp3"
-    asyncio.run(create_voice(topic["voice"], audio))
+    narration_text = topic["voice"].strip()
+    rate = "+0%"
+    total = 0.0
 
-    probe = subprocess.run(
-        ["ffprobe", "-v", "error", "-show_entries", "format=duration",
-         "-of", "default=noprint_wrappers=1:nokey=1", str(audio)],
-        capture_output=True, text=True, check=True
-    )
-    total = float(probe.stdout.strip()) + 0.5
-    print(f"DURASI NARASI: {total:.1f} detik")
-    if total < 30 or total > 45:
-        print("PERINGATAN: Durasi narasi di luar target AI PINTAR (30-45 detik).")
+    # Ukur durasi suara sebelum mengambil footage agar proses mahal tidak berjalan sia-sia.
+    for attempt in range(1, 5):
+        asyncio.run(create_voice(narration_text, audio, rate=rate))
+        probe = subprocess.run(
+            ["ffprobe", "-v", "error", "-show_entries", "format=duration",
+             "-of", "default=noprint_wrappers=1:nokey=1", str(audio)],
+            capture_output=True, text=True, check=True
+        )
+        total = float(probe.stdout.strip())
+        print(f"DURASI NARASI: {total:.1f} detik (percobaan validasi {attempt}/4)")
+
+        if 30 <= total <= 45:
+            print("DURASI SESUAI STANDAR AI PINTAR (30-45 detik).")
+            break
+
+        if total < 30 and attempt == 1:
+            narration_text += " " + NARRATION_EXTENSION
+            print("Narasi terlalu singkat; menambahkan penjelasan edukatif lalu membuat ulang suara.")
+            continue
+        if total < 30 and attempt == 2:
+            narration_text += (
+                " " + "Simpan hasil kerja, tinjau kembali setiap langkah, dan pastikan contoh yang digunakan "
+                "tidak mengandung informasi pribadi. Periksa kembali sebelum membagikan hasil kepada orang lain."
+            )
+            print("Narasi masih singkat; menambahkan penutup praktik dan membuat ulang suara.")
+            continue
+        if total > 45 and rate == "+0%":
+            rate = "+10%"
+            print("Narasi terlalu panjang; menaikkan kecepatan suara sedikit dan mencoba ulang.")
+            continue
+        if total > 45 and rate == "+10%":
+            rate = "+20%"
+            print("Narasi masih terlalu panjang; menaikkan kecepatan suara dan mencoba ulang.")
+            continue
+
+        raise RuntimeError(
+            f"QC NARASI GAGAL: durasi {total:.1f} detik, target 30-45 detik. "
+            "Proses dihentikan sebelum footage diunduh."
+        )
     else:
-        print("DURASI SESUAI STANDAR AI PINTAR (30-45 detik).")
+        raise RuntimeError(
+            f"QC NARASI GAGAL: tidak berhasil mencapai 30-45 detik (terakhir {total:.1f} detik)."
+        )
+
     duration = total / len(topic["scenes"])
 
     clips = []
